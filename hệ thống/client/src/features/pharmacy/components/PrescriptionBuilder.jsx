@@ -16,14 +16,20 @@ const formatRecordOption = (record) => {
   return `${dateText}${slotText} | ${diagnosisText}${doctorText}`;
 };
 
-const PrescriptionBuilder = ({ medicines, patients, onCreatePrescription }) => {
+const PrescriptionBuilder = ({
+  medicines,
+  patients,
+  onCreatePrescription,
+  initialPatientId = '',
+  initialRecordId = ''
+}) => {
   const availableMedicines = useMemo(
     () => medicines.filter((m) => m.stockQuantity > 0),
     [medicines]
   );
 
-  const [patientId, setPatientId] = useState('');
-  const [recordId, setRecordId] = useState('');
+  const [patientId, setPatientId] = useState(initialPatientId);
+  const [recordId, setRecordId] = useState(initialRecordId);
   const [unprescribedRecords, setUnprescribedRecords] = useState([]);
   const [recordsLoading, setRecordsLoading] = useState(false);
   const [doctorNotes, setDoctorNotes] = useState('Uống thuốc đúng liều lượng, tái khám khi có dấu hiệu bất thường.');
@@ -32,10 +38,20 @@ const PrescriptionBuilder = ({ medicines, patients, onCreatePrescription }) => {
   const [message, setMessage] = useState({ type: '', text: '' });
 
   useEffect(() => {
+    if (initialPatientId) {
+      setPatientId(initialPatientId);
+    }
+  }, [initialPatientId]);
+
+  useEffect(() => {
+    if (initialPatientId && patients.some((p) => p._id === initialPatientId)) {
+      setPatientId((prev) => prev || initialPatientId);
+      return;
+    }
     if (!patientId && patients.length > 0) {
       setPatientId(patients[0]._id);
     }
-  }, [patients, patientId]);
+  }, [patients, patientId, initialPatientId]);
 
   const loadUnprescribedRecords = useCallback(async (targetPatientId) => {
     if (!targetPatientId) {
@@ -69,15 +85,24 @@ const PrescriptionBuilder = ({ medicines, patients, onCreatePrescription }) => {
       }
 
       setRecordsLoading(true);
-      setRecordId('');
       try {
         const res = await fetchPatientMedicalRecords(patientId);
         if (!isActive) return;
         const pendingRecords = (res.data || []).filter((record) => !record.prescriptionId);
         setUnprescribedRecords(pendingRecords);
+        if (
+          initialRecordId &&
+          patientId === initialPatientId &&
+          pendingRecords.some((record) => record._id === initialRecordId)
+        ) {
+          setRecordId(initialRecordId);
+        } else {
+          setRecordId('');
+        }
       } catch {
         if (!isActive) return;
         setUnprescribedRecords([]);
+        setRecordId('');
       } finally {
         if (isActive) {
           setRecordsLoading(false);
@@ -89,7 +114,7 @@ const PrescriptionBuilder = ({ medicines, patients, onCreatePrescription }) => {
     return () => {
       isActive = false;
     };
-  }, [patientId]);
+  }, [patientId, initialPatientId, initialRecordId]);
 
   useEffect(() => {
     if (items.length === 0 && availableMedicines.length > 0) {
