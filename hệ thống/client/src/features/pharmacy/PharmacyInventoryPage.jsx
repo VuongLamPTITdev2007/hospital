@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import { Package, Pill, ClipboardList, LogIn } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useDebounce } from '../../hooks/useDebounce';
@@ -28,12 +28,22 @@ const ROLE_LABELS = {
 
 const PharmacyInventoryPage = () => {
   const { user, isAuthenticated } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const role = user?.role || '';
 
   const canManageInventory = role === 'pharmacist' || role === 'admin';
   const canPrescribe = role === 'doctor' || role === 'admin';
   const canDispense = role === 'pharmacist' || role === 'admin';
   const canViewStock = role === 'pharmacist' || role === 'doctor' || role === 'admin';
+
+  const requestedTab = searchParams.get('tab') || location.state?.tab || '';
+  const initialPatientId = searchParams.get('patientId') || location.state?.patientId || '';
+  const initialRecordId =
+    searchParams.get('recordId') ||
+    location.state?.recordId ||
+    location.state?.medicalRecordId ||
+    '';
 
   const [activeTab, setActiveTab] = useState('inventory');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -198,6 +208,29 @@ const PharmacyInventoryPage = () => {
     [prescriptions]
   );
 
+  useEffect(() => {
+    if (requestedTab === 'prescribe' && canPrescribe) {
+      setActiveTab('prescribe');
+    } else if (requestedTab === 'prescriptions' && isAuthenticated) {
+      setActiveTab('prescriptions');
+    } else if (requestedTab === 'inventory') {
+      setActiveTab('inventory');
+    }
+  }, [requestedTab, canPrescribe, isAuthenticated]);
+
+  const handleTabChange = (tabKey) => {
+    setActiveTab(tabKey);
+    if (searchParams.get('tab') || searchParams.get('patientId') || searchParams.get('recordId')) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('tab', tabKey);
+      if (tabKey !== 'prescribe') {
+        nextParams.delete('patientId');
+        nextParams.delete('recordId');
+      }
+      setSearchParams(nextParams, { replace: true });
+    }
+  };
+
   const tabs = [
     { key: 'inventory', label: 'Kho thuốc phòng khám', icon: Package, visible: true },
     { key: 'prescribe', label: 'Kê đơn thuốc', icon: Pill, visible: canPrescribe },
@@ -240,7 +273,7 @@ const PharmacyInventoryPage = () => {
           return (
             <button
               key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
+              onClick={() => handleTabChange(tab.key)}
               className={`inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border ${
                 isActive
                   ? 'bg-primary-600 text-white border-primary-600 shadow-sm'
@@ -287,6 +320,8 @@ const PharmacyInventoryPage = () => {
           <PrescriptionBuilder
             medicines={prescribeMedicines.length > 0 ? prescribeMedicines : medicines}
             patients={patients}
+            initialPatientId={initialPatientId}
+            initialRecordId={initialRecordId}
             onCreatePrescription={handleCreatePrescription}
           />
         )}
