@@ -32,7 +32,7 @@ import QuestionDetailModal from './QuestionDetailModal';
 import DoctorReviewsTab from './DoctorReviewsTab';
 import AppointmentHistory from './AppointmentHistory';
 
-const SPECIALTY_FILTERS = [
+const DEFAULT_SPECIALTIES = [
   'Tất cả',
   'Thần kinh',
   'Nhi khoa',
@@ -55,6 +55,9 @@ const QnAPage = () => {
 
   // State tab chuyển đổi: 'qna' | 'reviews' | 'history'
   const [activeTab, setActiveTab] = useState('qna');
+
+  // Danh mục chuyên khoa động lấy từ API /api/specialties của TV 1
+  const [specialties, setSpecialties] = useState(DEFAULT_SPECIALTIES);
 
   // State dữ liệu thực tế từ MongoDB Atlas (không dùng mock fallback)
   const [questions, setQuestions] = useState([]);
@@ -140,12 +143,12 @@ const QnAPage = () => {
   }, []);
 
   // 3. Tải lịch sử ca khám của tôi từ MongoDB
-  const fetchMyAppointments = useCallback(async () => {
+  const fetchMyAppointments = useCallback(async (silent = false) => {
     if (!isAuthenticated) {
       setAppointments([]);
       return;
     }
-    setLoading(true);
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const res = await axiosClient.get('/discussions/my-appointments');
@@ -153,9 +156,11 @@ const QnAPage = () => {
         setAppointments(res.appointments || []);
       }
     } catch (err) {
-      setError(err.message || 'Không thể tải danh sách ca khám của bạn.');
+      if (!silent) {
+        setError(err.message || 'Không thể tải danh sách ca khám của bạn.');
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, [isAuthenticated]);
 
@@ -167,6 +172,25 @@ const QnAPage = () => {
       fetchQuestions(1, isSilent);
     }
   }, [debouncedSearch, selectedSpecialty, fetchQuestions, activeTab]);
+
+  // 4. Tải danh mục chuyên khoa động từ API /api/specialties của TV 1
+  const fetchSpecialties = useCallback(async () => {
+    try {
+      const res = await axiosClient.get('/specialties');
+      if (res.success && Array.isArray(res.data) && res.data.length > 0) {
+        const specNames = res.data.map((s) => s.name).filter(Boolean);
+        const uniqueSpecs = ['Tất cả', ...new Set(specNames)];
+        setSpecialties(uniqueSpecs);
+      }
+    } catch (err) {
+      console.warn('Không thể tải chuyên khoa động từ /api/specialties, dùng mặc định:', err.message);
+    }
+  }, []);
+
+  // Tự động tải danh mục chuyên khoa động khi khởi tạo trang
+  useEffect(() => {
+    fetchSpecialties();
+  }, [fetchSpecialties]);
 
   // Tự động tải dữ liệu theo tab đang được kích hoạt
   useEffect(() => {
@@ -190,8 +214,13 @@ const QnAPage = () => {
 
   // ==================== CÁC HÀNH ĐỘNG TƯƠNG TÁC (MUTATIONS) ====================
 
-  // Mở modal đánh giá tự chọn bác sĩ
-  const handleOpenGenericReview = () => {
+  // Mở modal đánh giá từ nút header (kiểm tra đăng nhập & tải danh sách ca khám đủ điều kiện)
+  const handleOpenGenericReview = async () => {
+    if (!isAuthenticated) {
+      alert('Vui lòng đăng nhập tài khoản Bệnh nhân để đánh giá bác sĩ sau ca khám!');
+      return;
+    }
+    await fetchMyAppointments(true);
     setSelectedDoctorForReview(null);
     setSelectedAppointmentId(null);
     setIsReviewModalOpen(true);
@@ -355,6 +384,18 @@ const QnAPage = () => {
       throw new Error(err.message || 'Gửi đánh giá thất bại.');
     }
   };
+
+  // Danh sách ca khám đủ điều kiện đánh giá (đã hoàn thành, có bệnh án, chưa đánh giá)
+  const reviewableAppointments = useMemo(
+    () =>
+      appointments.filter((app) => {
+        const isCompleted = app.status === 'completed';
+        const isReviewed = Boolean(app.isReviewed);
+        const hasMedicalRecord = Boolean(app.hasMedicalRecord);
+        return app.canReview ?? (isCompleted && hasMedicalRecord && !isReviewed);
+      }),
+    [appointments]
+  );
 
   // Lọc câu hỏi ở client theo chế độ có BS trả lời
   const filteredQuestions = useMemo(() => {
@@ -552,10 +593,10 @@ const QnAPage = () => {
               </div>
             </div>
 
-            {/* Danh Mục Tabs Chuyên Khoa */}
+            {/* Danh Mục Tabs Chuyên Khoa Động */}
             <div className="flex items-center space-x-2 overflow-x-auto pb-1 pt-1 no-scrollbar">
               <span className="text-xs font-semibold text-slate-400 shrink-0 mr-1">Chuyên khoa:</span>
-              {SPECIALTY_FILTERS.map((specialty) => (
+              {specialties.map((specialty) => (
                 <button
                   key={specialty}
                   type="button"
@@ -698,11 +739,12 @@ const QnAPage = () => {
         </div>
       )}
 
-      {/* Modal Đặt Câu Hỏi */}
+      {/* Modal Đặt Câu Hỏi (truyền danh sách chuyên khoa động) */}
       <QuestionFormModal
         isOpen={isQuestionModalOpen}
         onClose={() => setIsQuestionModalOpen(false)}
         onSubmitQuestion={handleCreateQuestion}
+        specialtyOptions={specialties.filter((s) => s !== 'Tất cả')}
       />
 
       {/* Modal Đánh Giá Bác Sĩ (Chống spam) */}
@@ -716,6 +758,11 @@ const QnAPage = () => {
         onSubmitReview={handleSubmitReview}
         doctor={selectedDoctorForReview}
         appointmentId={selectedAppointmentId}
+        reviewableAppointments={reviewableAppointments}
+        onGoToHistory={() => {
+          setIsReviewModalOpen(false);
+          setActiveTab('history');
+        }}
       />
 
       {/* Modal Chi Tiết Thảo Luận & Bình Luận */}
