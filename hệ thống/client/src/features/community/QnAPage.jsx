@@ -135,18 +135,22 @@ const QnAPage = () => {
   }, [debouncedSearch, selectedSpecialty]);
 
   // 2. Tải danh sách đánh giá bác sĩ từ MongoDB
-  const fetchReviews = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const fetchReviews = useCallback(async (silent = false) => {
+    if (!silent) {
+      setLoading(true);
+      setError(null);
+    }
     try {
       const res = await axiosClient.get('/discussions/reviews');
       if (res.success) {
         setReviews(res.reviews || []);
       }
     } catch (err) {
-      setError(err.message || 'Không thể tải danh sách đánh giá từ máy chủ.');
+      if (!silent) {
+        setError(err.message || 'Không thể tải danh sách đánh giá từ máy chủ.');
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
@@ -156,8 +160,10 @@ const QnAPage = () => {
       setAppointments([]);
       return;
     }
-    if (!silent) setLoading(true);
-    setError(null);
+    if (!silent) {
+      setLoading(true);
+      setError(null);
+    }
     try {
       const res = await axiosClient.get('/discussions/my-appointments');
       if (res.success) {
@@ -195,21 +201,23 @@ const QnAPage = () => {
     }
   }, []);
 
-  // Tự động tải danh mục chuyên khoa động khi khởi tạo trang
+  // Tự động tải danh mục chuyên khoa động & prefetch ngầm đánh giá, lịch sử khám để đồng bộ số badge ngay khi vào trang
   useEffect(() => {
     fetchSpecialties();
-  }, [fetchSpecialties]);
+    fetchReviews(true);
+    fetchMyAppointments(true);
+  }, [fetchSpecialties, fetchReviews, fetchMyAppointments]);
 
-  // Tự động tải dữ liệu theo tab đang được kích hoạt
+  // Tự động đồng bộ dữ liệu theo tab đang được kích hoạt (chạy ngầm để không chớp loading)
   useEffect(() => {
     if (activeTab === 'qna') {
       if (!isInitialLoadedRef.current) {
         fetchQuestions(1, false);
       }
     } else if (activeTab === 'reviews') {
-      fetchReviews();
+      fetchReviews(true);
     } else if (activeTab === 'history') {
-      fetchMyAppointments();
+      fetchMyAppointments(true);
     }
   }, [activeTab, fetchReviews, fetchMyAppointments]);
 
