@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: medcare-clinic
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: cd "hệ thống" && npm run build:prod
+    startCommand: cd "hệ thống" && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-4o-mini

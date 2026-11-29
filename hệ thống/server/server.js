@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
@@ -10,12 +12,27 @@ dotenv.config();
 // Khởi tạo Express
 const app = express();
 
+// Tin cậy reverse proxy khi deploy cloud (Render/Railway) để rate-limit đọc đúng IP thật
+app.set('trust proxy', 1);
+
 // Kết nối Cơ sở dữ liệu MongoDB
 connectDB();
 
-// Middlewares
+// Danh sách origin được phép gọi API (hỗ trợ cả local dev lẫn domain deploy)
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  process.env.RENDER_EXTERNAL_URL,
+  'http://localhost:5173',
+  'http://127.0.0.1:5173'
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
   credentials: true
 }));
 app.use(express.json());
@@ -42,13 +59,31 @@ app.use('/api/discussions', require('./routes/discussionRoutes'));       // TV 5
 app.use('/api/admin', require('./routes/adminRoutes'));                  // TV 6: Quản trị Admin & Analytics
 app.use('/api/chat', require('./routes/chatRoutes'));                    // TV 6: AI Chatbot Đặt Lịch
 
-// Xử lý 404 cho Route không tồn tại
-app.use('*', (req, res) => {
+// Xử lý 404 cho các đường dẫn API không tồn tại
+app.use('/api/*', (req, res) => {
   res.status(404).json({
     success: false,
     message: `Không tìm thấy tài nguyên API tại đường dẫn: ${req.originalUrl}`
   });
 });
+
+// Phục vụ giao diện React (client/dist) trên cùng 1 domain khi triển khai production
+const clientDistPath = path.resolve(__dirname, '../client/dist');
+const clientIndexPath = path.join(clientDistPath, 'index.html');
+
+if (fs.existsSync(clientIndexPath)) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (req, res) => {
+    res.sendFile(clientIndexPath);
+  });
+} else {
+  app.use('*', (req, res) => {
+    res.status(404).json({
+      success: false,
+      message: `Không tìm thấy tài nguyên API tại đường dẫn: ${req.originalUrl}`
+    });
+  });
+}
 
 // Middleware xử lý lỗi tập trung
 app.use(errorHandler);
