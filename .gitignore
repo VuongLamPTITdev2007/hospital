@@ -1,0 +1,10 @@
+# Bỏ qua file tạm/khóa của Microsoft Office trong thư mục tài liệu
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+# Bỏ qua file hệ điều hành
+.DS_Store
+Thumbs.db
