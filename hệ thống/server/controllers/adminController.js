@@ -34,12 +34,9 @@ const isValidDate = (value) => {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 };
 
-const getMonthStart = () => {
-  const now = new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString().slice(0, 10);
-};
+const getToday = () => vietnamDate(new Date());
 
-const getToday = () => new Date().toISOString().slice(0, 10);
+const getMonthStart = () => `${getToday().slice(0, 7)}-01`;
 
 const buildDateMatch = (from, to) => ({
   date: { $gte: from, $lte: to }
