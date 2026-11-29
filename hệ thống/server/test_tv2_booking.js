@@ -83,11 +83,10 @@ async function runTests() {
     const targetDoctor = docRes.body.data[0];
     console.log(`   ✓ Chọn bác sĩ test: ${targetDoctor.name} (${targetDoctor.specialty})`);
 
-    // Chọn ngày test trong tương lai (3 ngày sau)
+    // Chọn ngày test trong tương lai (3 ngày sau) theo giờ Việt Nam
     const testDate = new Date();
     testDate.setDate(testDate.getDate() + 3);
-    const testDateStr = testDate.toISOString().split('T')[0];
-    const testSlot = '10:00 - 10:30';
+    const testDateStr = testDate.toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
 
     // 4. Test GET /api/appointments/slots
     console.log(`\n3. Test GET /api/appointments/slots cho ngày ${testDateStr}`);
@@ -96,7 +95,9 @@ async function runTests() {
     );
     console.log(`   HTTP Status: ${slotRes.status}`);
     console.log(`   Số khung giờ cấu hình: ${slotRes.body.data.slots.length}`);
-    const foundSlot = slotRes.body.data.slots.find((s) => s.time.includes('10:00'));
+    const foundSlot = slotRes.body.data.slots.find((s) => !s.isBooked && !s.isPast) || slotRes.body.data.slots[0];
+    const testSlot = foundSlot.time;
+    const compactTestSlot = testSlot.replace(/\s+/g, '');
     console.log(`   ✓ Trạng thái slot ban đầu (${testSlot}): isBooked = ${foundSlot.isBooked}, status = ${foundSlot.status}`);
 
     // 5. Đăng nhập 2 tài khoản bệnh nhân để test Race Condition
@@ -156,7 +157,7 @@ async function runTests() {
     await Appointment.deleteMany({
       doctorId: targetDoctor.doctorId,
       date: testDateStr,
-      timeSlot: { $in: ['10:00-10:30', '10:00 - 10:30'] }
+      timeSlot: { $in: [compactTestSlot, testSlot] }
     });
 
     // 6. Test POST /api/appointments/hold (User 1 giữ chỗ 5 phút)
