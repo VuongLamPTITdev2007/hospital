@@ -154,9 +154,9 @@ const QnAPage = () => {
     }
   }, []);
 
-  // 3. Tải lịch sử ca khám của tôi từ MongoDB
+  // 3. Tải lịch sử ca khám của bệnh nhân (bỏ qua đối với tài khoản nhân sự nội bộ)
   const fetchMyAppointments = useCallback(async (silent = false) => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || staffUser) {
       setAppointments([]);
       return;
     }
@@ -176,7 +176,7 @@ const QnAPage = () => {
     } finally {
       if (!silent) setLoading(false);
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, staffUser]);
 
   // Khi debouncedSearch hoặc selectedSpecialty thay đổi -> tự động reset về trang 1
   useEffect(() => {
