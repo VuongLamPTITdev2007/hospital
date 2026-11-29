@@ -67,8 +67,8 @@ const optionalVerifyToken = async (req, res, next) => {
       token,
       process.env.JWT_SECRET || 'medcare_super_secret_jwt_key_2026_vibecoding'
     );
-    const user = await User.findById(decoded.id).select('role email fullName');
-    req.user = user
+    const user = await User.findById(decoded.id).select('role email fullName isActive');
+    req.user = user && user.isActive !== false
       ? {
           id: String(user._id),
           role: user.role,
