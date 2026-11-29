@@ -1,24 +1,33 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/common/Button';
-import { AlertCircle, Home } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
 
 const NotFoundPage = () => {
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-      <div className="w-16 h-16 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 flex items-center justify-center mb-4">
-        <AlertCircle className="w-8 h-8" />
-      </div>
-      <h1 className="text-4xl font-extrabold text-slate-800 dark:text-slate-100">404 - Không tìm thấy trang</h1>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 max-w-md">
-        Đường dẫn bạn yêu cầu không tồn tại trên hệ thống MedCare hoặc đã được chuyển sang địa chỉ khác.
-      </p>
-      <div className="mt-6">
-        <Link to="/">
-          <Button variant="primary" className="flex items-center">
-            <Home className="w-4 h-4 mr-2" /> Về Trang Chủ
-          </Button>
-        </Link>
+      <div className="max-w-md w-full rounded-2xl bg-white dark:bg-[#131C1B] border border-stone-200 dark:border-slate-800 p-8 sm:p-10 shadow-sm space-y-5">
+        <p className="font-serif text-5xl font-bold text-primary-800 dark:text-primary-400">404</p>
+        <div className="space-y-2">
+          <h1 className="font-serif text-2xl font-bold text-stone-900 dark:text-white">
+            Không tìm thấy trang yêu cầu
+          </h1>
+          <p className="text-xs sm:text-sm text-stone-500 dark:text-slate-400 leading-relaxed">
+            Đường dẫn bạn truy cập không tồn tại trên hệ thống Phòng khám Đa khoa MedCare hoặc đã được thay đổi.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <Link to="/">
+            <Button variant="primary" size="md">
+              <Home className="w-4 h-4 mr-2" /> Về trang chủ
+            </Button>
+          </Link>
+          <Link to="/doctors">
+            <Button variant="outline" size="md">
+              <ArrowLeft className="w-4 h-4 mr-2" /> Xem đội ngũ bác sĩ
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );
