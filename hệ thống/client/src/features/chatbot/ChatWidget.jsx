@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { MessageCircle, Send, X } from 'lucide-react';
 import axiosClient from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
+import { isStaffRole } from '../../utils/roleConfig';
 import { selectDoctor, selectDate, selectSlot, setPatientInfo, setHoldingInfo, setStep } from '../../store/slices/bookingSlice';
 import { resolveChatSelection } from './resolveChatSelection';
 
@@ -128,7 +129,7 @@ const ChatSession = ({ user, isAuthenticated }) => {
       dispatch(selectDate(booking.option.date)); dispatch(selectSlot(booking.option.timeSlot));
       dispatch(setPatientInfo({ fullName: user.fullName, phone: booking.phone, email: user.email || '', symptoms: booking.symptoms }));
       dispatch(setHoldingInfo({ ...response.data, paymentMode: 'demo' })); dispatch(setStep(3));
-      setMessages((current) => [...current, { role: 'assistant', content: 'Đã giữ chỗ. Vui lòng xem thông tin và xác nhận cọc mô phỏng.', localOnly: true }]);
+      setMessages((current) => [...current, { role: 'assistant', content: 'Đã giữ chỗ thành công. Vui lòng kiểm tra thông tin và xác nhận đặt lịch khám.', localOnly: true }]);
       setPendingBooking(null); setPhase('chat'); setOpen(false); navigate('/booking');
     } catch (err) {
       setError(`${err.message} Bạn có thể thử lại hoặc chọn lịch khác.`);
@@ -238,11 +239,11 @@ const ChatSession = ({ user, isAuthenticated }) => {
     dispatch(setStep(3)); setOpen(false); navigate('/booking');
   };
   return <>
-    <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Mở trợ lý đặt lịch" className="fixed bottom-5 right-5 z-40 rounded-full bg-primary-600 p-4 text-white shadow-lg"><MessageCircle className="h-6 w-6" /></button>
-    {open && <section aria-label="Trợ lý đặt lịch" className="fixed bottom-24 right-4 z-40 flex h-[min(70vh,550px)] w-[min(92vw,390px)] flex-col overflow-hidden rounded-2xl border bg-white shadow-xl dark:bg-slate-800">
-      <header className="flex items-center justify-between border-b p-4"><div><strong>Trợ lý MedCare</strong><p className="text-xs text-slate-500">Tra cứu bác sĩ và lịch khám</p></div><button type="button" onClick={() => setOpen(false)} aria-label="Đóng trợ lý"><X /></button></header>
+    <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Mở trợ lý đặt lịch" className="fixed bottom-5 right-5 z-40 rounded-full bg-primary-800 hover:bg-primary-900 p-4 text-white shadow-lg transition-colors print:hidden"><MessageCircle className="h-6 w-6" /></button>
+    {open && <section aria-label="Trợ lý đặt lịch" className="fixed bottom-24 right-4 z-40 flex h-[min(70vh,550px)] w-[min(92vw,390px)] flex-col overflow-hidden rounded-2xl border border-stone-200 dark:border-slate-700 bg-white shadow-xl dark:bg-slate-800 print:hidden">
+      <header className="flex items-center justify-between border-b border-primary-800 bg-primary-900 text-white p-4"><div><strong className="font-serif text-base">Trợ lý MedCare</strong><p className="text-xs text-primary-200">Tra cứu bác sĩ và lịch khám nhanh</p></div><button type="button" onClick={() => setOpen(false)} aria-label="Đóng trợ lý" className="text-primary-200 hover:text-white"><X className="w-5 h-5" /></button></header>
       <div className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
-        <p className="text-sm">Chào bạn! Tôi là trợ lý Medcare, tôi có thể giúp gì được cho bạn?</p>
+        <p className="text-sm text-stone-700 dark:text-slate-200">Chào bạn! Tôi là trợ lý MedCare, tôi có thể giúp bạn tìm bác sĩ và khung giờ khám phù hợp.</p>
         {messages.map((item, index) => <div key={index} className={`rounded-xl p-3 text-sm ${item.role === 'user' ? 'ml-6 bg-primary-600 text-white' : 'mr-6 bg-slate-100 dark:bg-slate-700'}`}>
           <p className="whitespace-pre-wrap">{item.content}</p>
           {item.options?.length > 0 && <ChatAvailabilityResults item={item} active={item.searchId === activeSearch?.searchId} onChoose={choose} onLoadMore={loadMore} loading={loadingPage === item} busy={busy} canLoadMore={!busy && phase === 'chat'} />}
@@ -262,6 +263,9 @@ const ChatSession = ({ user, isAuthenticated }) => {
 
 const ChatWidget = () => {
   const { user, isAuthenticated } = useAuth();
+  if (isAuthenticated && isStaffRole(user?.role)) {
+    return null;
+  }
   const accountKey = isAuthenticated ? `account:${user?._id || user?.id || ''}` : 'guest';
   return <ChatSession key={accountKey} user={user} isAuthenticated={isAuthenticated} />;
 };

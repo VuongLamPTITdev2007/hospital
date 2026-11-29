@@ -222,7 +222,7 @@ const PatientInfoForm = () => {
 
         <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl flex items-center text-xs text-slate-500 dark:text-slate-400">
           <ShieldCheck className="w-4 h-4 text-emerald-500 mr-2 flex-shrink-0" />
-          <span>Thông tin y tế được mã hóa và bảo mật theo tiêu chuẩn hồ sơ bệnh án điện tử (EHR).</span>
+          <span>Thông tin y tế được mã hóa và bảo mật theo tiêu chuẩn hồ sơ sức khỏe điện tử MedCare.</span>
         </div>
 
         {/* Buttons */}

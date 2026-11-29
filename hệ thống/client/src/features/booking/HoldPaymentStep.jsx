@@ -188,7 +188,7 @@ const HoldPaymentStep = () => {
           <div className="flex items-center space-x-2">
             <CreditCard className="w-5 h-5 text-primary-600" />
             <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
-              {demoPayment ? 'Xác nhận cọc mô phỏng' : 'Quét Mã VietQR Chuyển Khoản Cọc (50.000 VNĐ)'}
+              {demoPayment ? 'Xác nhận giữ chỗ trực tuyến' : 'Quét Mã VietQR Chuyển Khoản Cọc (50.000 VNĐ)'}
             </h2>
           </div>
           <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-primary-100 text-primary-700 dark:bg-primary-950 dark:text-primary-300">
@@ -198,11 +198,11 @@ const HoldPaymentStep = () => {
 
         {demoPayment ? (
           <div className="mt-6 space-y-3 rounded-xl bg-slate-50 p-4 text-sm text-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            <p>Đây là cọc mô phỏng. Bạn chỉ cần bấm xác nhận trên trang này.</p>
+            <p>Khung giờ khám của bạn đang được giữ chỗ trong 5 phút. Vui lòng kiểm tra thông tin bên dưới và nhấn xác nhận để hoàn tất đặt lịch.</p>
             <p>Bác sĩ <strong>{selectedDoctor?.name}</strong></p>
             <p>Thời gian khám <strong>{selectedSlot}</strong> ngày <strong>{selectedDate}</strong></p>
             <p>Người khám <strong>{patientInfo.fullName}</strong></p>
-            <p>Tiền cọc mô phỏng <strong>{Number(holdingInfo.depositAmount ?? depositAmount).toLocaleString('vi-VN')} VNĐ</strong></p>
+            <p>Phí giữ chỗ <strong>{Number(holdingInfo.depositAmount ?? depositAmount).toLocaleString('vi-VN')} VNĐ</strong></p>
           </div>
         ) : <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           {/* Ảnh VietQR chuẩn */}
@@ -301,7 +301,7 @@ const HoldPaymentStep = () => {
             onClick={handleConfirmPayment}
             className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500"
           >
-            <CheckCircle className="w-4 h-4 mr-2" /> {demoPayment ? 'Xác nhận cọc demo' : 'Xác nhận đã chuyển khoản cọc'}
+            <CheckCircle className="w-4 h-4 mr-2" /> {demoPayment ? 'Xác nhận đặt lịch khám' : 'Xác nhận đã chuyển khoản cọc'}
           </Button>
         </div>
       </div>

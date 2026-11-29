@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { selectDoctor } from '../../store/slices/bookingSlice';
 import { useDebounce } from '../../hooks/useDebounce';
+import { useAuth } from '../../context/AuthContext';
+import { isStaffRole } from '../../utils/roleConfig';
 import axiosClient from '../../api/axiosClient';
 import Button from '../../components/common/Button';
 import Loader from '../../components/common/Loader';
@@ -165,11 +167,15 @@ const DEFAULT_SPECIALTIES = [
 ];
 
 const DoctorListPage = () => {
+  const [searchParams] = useSearchParams();
+  const { user, isAuthenticated } = useAuth();
+  const staffUser = isAuthenticated && isStaffRole(user?.role);
+
   const [doctors, setDoctors] = useState([]);
   const [specialties, setSpecialties] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedSpecialty, setSelectedSpecialty] = useState('all');
+  const [searchTerm, setSearchTerm] = useState(() => searchParams.get('search') || '');
+  const [selectedSpecialty, setSelectedSpecialty] = useState(() => searchParams.get('specialty') || 'all');
   const [sortBy, setSortBy] = useState('rating_desc');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -178,7 +184,21 @@ const DoctorListPage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // Áp dụng Custom Hook useDebounce cho ô tìm kiếm (Tiêu chí 4)
+  // Đồng bộ tham số tìm kiếm & chuyên khoa khi điều hướng từ Trang chủ hoặc Footer
+  useEffect(() => {
+    const querySearch = searchParams.get('search');
+    const querySpecialty = searchParams.get('specialty');
+    if (querySearch !== null) {
+      setSearchTerm(querySearch);
+      setCurrentPage(1);
+    }
+    if (querySpecialty !== null) {
+      setSelectedSpecialty(querySpecialty || 'all');
+      setCurrentPage(1);
+    }
+  }, [searchParams]);
+
+  // Trì hoãn tìm kiếm mượt mà với useDebounce
   const debouncedSearch = useDebounce(searchTerm, 400);
 
   // 1. Tải danh mục Chuyên khoa
@@ -260,7 +280,7 @@ const DoctorListPage = () => {
     fetchDoctors();
   }, [fetchDoctors]);
 
-  // Điều hướng nhanh sang module Đặt lịch của TV 2
+  // Điều hướng nhanh sang trang Đặt lịch khám
   const handleQuickBook = (doctor) => {
     dispatch(selectDoctor(doctor));
     navigate('/booking');
@@ -268,17 +288,17 @@ const DoctorListPage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Banner giới thiệu Phân hệ 1 với Bác sĩ Hà Nội */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary-800 via-primary-700 to-sky-700 p-6 sm:p-10 text-white shadow-xl shadow-primary-500/10">
+      {/* Banner Đội ngũ Bác sĩ Chuyên khoa MedCare */}
+      <div className="relative overflow-hidden rounded-2xl bg-primary-900 dark:bg-[#082420] border border-primary-800 p-6 sm:p-10 text-white shadow-sm">
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider">
-            <MapPin className="w-3.5 h-3.5 text-amber-300" />
-            <span>Mạng Lưới Chuyên Gia & Bác Sĩ Hàng Đầu Tại Hà Nội</span>
+          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-200">
+            <MapPin className="w-3.5 h-3.5 text-emerald-300" />
+            <span>Mạng Lưới Chuyên Gia &amp; Bác Sĩ Hàng Đầu Tại Hà Nội</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            Cổng Tra Cứu Bác Sĩ Chuyên Khoa Hà Nội
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight">
+            Đội Ngũ Bác Sĩ Chuyên Khoa MedCare
           </h1>
-          <p className="text-xs sm:text-sm text-primary-100 leading-relaxed">
+          <p className="text-xs sm:text-sm text-primary-100/90 leading-relaxed">
             Kết nối trực tiếp với các Giáo sư, Phó Giáo sư, Bác sĩ đầu ngành từ các bệnh viện tuyến Trung ương:
             <strong> Bạch Mai, Việt Đức, Đại học Y Hà Nội, Nhi Trung ương, Da liễu TW, Phụ sản TW</strong>.
           </p>
@@ -432,20 +452,22 @@ const DoctorListPage = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-5 grid grid-cols-2 gap-2 pt-1">
+              <div className={`mt-5 pt-1 ${staffUser ? '' : 'grid grid-cols-2 gap-2'}`}>
                 <Link to={`/doctors/${doctor._id}`}>
-                  <Button variant="outline" size="sm" className="w-full text-xs">
-                    Xem hồ sơ
+                  <Button variant={staffUser ? 'primary' : 'outline'} size="sm" className="w-full text-xs">
+                    {staffUser ? 'Xem hồ sơ chuyên môn' : 'Xem hồ sơ'}
                   </Button>
                 </Link>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={() => handleQuickBook(doctor)}
-                  className="w-full text-xs flex items-center justify-center shadow-sm"
-                >
-                  <Calendar className="w-3.5 h-3.5 mr-1" /> Đặt lịch
-                </Button>
+                {!staffUser && (
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => handleQuickBook(doctor)}
+                    className="w-full text-xs flex items-center justify-center shadow-sm"
+                  >
+                    <Calendar className="w-3.5 h-3.5 mr-1" /> Đặt lịch
+                  </Button>
+                )}
               </div>
             </div>
           ))}

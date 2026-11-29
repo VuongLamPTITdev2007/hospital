@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { selectDoctor, selectDate, selectSlot, setStep } from '../../store/slices/bookingSlice';
+import { useAuth } from '../../context/AuthContext';
+import { isStaffRole } from '../../utils/roleConfig';
 import axiosClient from '../../api/axiosClient';
 import Button from '../../components/common/Button';
 import Loader from '../../components/common/Loader';
@@ -187,6 +189,8 @@ const HANOI_DOCTORS_MAP = {
 
 const DoctorDetailPage = () => {
   const { id } = useParams();
+  const { user, isAuthenticated } = useAuth();
+  const staffUser = isAuthenticated && isStaffRole(user?.role);
   const [doctor, setDoctor] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -339,7 +343,7 @@ const DoctorDetailPage = () => {
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
               {doctor.userId?.fullName}
             </h1>
 
@@ -367,18 +371,20 @@ const DoctorDetailPage = () => {
             <div className="pt-4 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <p className="text-xs text-slate-400">Giá khám chuyên gia:</p>
-                <p className="text-2xl font-extrabold text-primary-600">
+                <p className="text-2xl font-extrabold text-primary-700 dark:text-primary-300">
                   {(doctor.consultationFee || 350000).toLocaleString('vi-VN')} VNĐ
                 </p>
               </div>
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={handleBookAppointment}
-                className="w-full sm:w-auto shadow-lg shadow-primary-500/20 flex items-center justify-center"
-              >
-                <Calendar className="w-4 h-4 mr-2" /> Đặt lịch khám với Bác sĩ này
-              </Button>
+              {!staffUser && (
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={handleBookAppointment}
+                  className="w-full sm:w-auto flex items-center justify-center"
+                >
+                  <Calendar className="w-4 h-4 mr-2" /> Đặt lịch khám với Bác sĩ này
+                </Button>
+              )}
             </div>
           </div>
         </div>
@@ -439,34 +445,47 @@ const DoctorDetailPage = () => {
         </div>
 
         {/* Right Column: Working Schedule Table */}
-        <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-stone-200 dark:border-slate-700 p-6 shadow-sm space-y-4">
           <h2 className="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center">
-            <Clock className="w-4 h-4 mr-2 text-primary-600" /> Lịch khám chuyên gia theo tuần
+            <Clock className="w-4 h-4 mr-2 text-primary-700 dark:text-primary-400" /> Lịch khám chuyên gia theo tuần
           </h2>
-          <p className="text-xs text-slate-500">Mỗi ca khám 30 phút. Bấm trực tiếp vào khung giờ bên dưới để đặt lịch nhanh (vào thẳng Bước 2).</p>
+          <p className="text-xs text-slate-500">
+            {staffUser
+              ? 'Mỗi ca khám kéo dài 30 phút theo lịch trực chuyên khoa tại phòng khám.'
+              : 'Mỗi ca khám 30 phút. Nhấn trực tiếp vào khung giờ bên dưới để đặt lịch nhanh.'}
+          </p>
 
           <div className="space-y-3">
             {doctor.workingHours && doctor.workingHours.length > 0 ? (
               doctor.workingHours.map((wh, idx) => (
                 <div key={idx} className="p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
-                  <div className="flex justify-between font-bold text-primary-600">
+                  <div className="flex justify-between font-bold text-primary-700 dark:text-primary-300">
                     <span>{DAY_NAMES[wh.dayOfWeek] || `Thứ ${wh.dayOfWeek + 1}`}</span>
                     <span className="text-[11px] bg-primary-50 dark:bg-primary-950 px-2 py-0.5 rounded text-primary-700 dark:text-primary-300">
                       {wh.slots?.length || 0} ca khám
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {wh.slots?.map((slot, sIdx) => (
-                      <button
-                        key={sIdx}
-                        type="button"
-                        onClick={() => handleSelectScheduleSlot(wh.dayOfWeek, slot)}
-                        title={`Đặt lịch ${DAY_NAMES[wh.dayOfWeek] || ''} lúc ${slot}`}
-                        className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 font-mono text-[11px] transition-colors cursor-pointer"
-                      >
-                        {slot}
-                      </button>
-                    ))}
+                    {wh.slots?.map((slot, sIdx) =>
+                      staffUser ? (
+                        <span
+                          key={sIdx}
+                          className="px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-700 text-stone-700 dark:text-slate-200 font-mono text-[11px]"
+                        >
+                          {slot}
+                        </span>
+                      ) : (
+                        <button
+                          key={sIdx}
+                          type="button"
+                          onClick={() => handleSelectScheduleSlot(wh.dayOfWeek, slot)}
+                          title={`Đặt lịch ${DAY_NAMES[wh.dayOfWeek] || ''} lúc ${slot}`}
+                          className="px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-700 hover:bg-primary-700 hover:text-white dark:hover:bg-primary-600 font-mono text-[11px] transition-colors cursor-pointer"
+                        >
+                          {slot}
+                        </button>
+                      )
+                    )}
                   </div>
                 </div>
               ))
@@ -475,11 +494,13 @@ const DoctorDetailPage = () => {
             )}
           </div>
 
-          <div className="pt-2">
-            <Button variant="primary" size="sm" onClick={handleBookAppointment} className="w-full text-xs">
-              Chọn ca và Đặt lịch ngay
-            </Button>
-          </div>
+          {!staffUser && (
+            <div className="pt-2">
+              <Button variant="primary" size="sm" onClick={handleBookAppointment} className="w-full text-xs">
+                Chọn ca và Đặt lịch ngay
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </div>

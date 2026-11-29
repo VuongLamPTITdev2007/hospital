@@ -40,7 +40,7 @@ const BookingStepWizard = ({ currentStep, demoPayment }) => {
                       : 'text-slate-400 dark:text-slate-500'
                   }`}
                 >
-                  {demoPayment && s.id === 3 ? 'Giữ Chỗ & Cọc Mô Phỏng' : s.label}
+                  {demoPayment && s.id === 3 ? 'Giữ Chỗ & Xác Nhận Lịch' : s.label}
                 </span>
                 <span className="sm:hidden text-[10px] mt-1 font-medium text-slate-500">
                   Bước {s.id}
