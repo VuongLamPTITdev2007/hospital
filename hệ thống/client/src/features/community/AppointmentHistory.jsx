@@ -81,6 +81,13 @@ const AppointmentHistory = ({ appointments = [], onReviewDoctor }) => {
             Đang khám
           </span>
         );
+      case 'holding':
+        return (
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+            <Clock className="w-3.5 h-3.5 mr-1 text-amber-600 dark:text-amber-400" />
+            Đang giữ chỗ
+          </span>
+        );
       case 'confirmed':
       case 'waiting':
         return (
