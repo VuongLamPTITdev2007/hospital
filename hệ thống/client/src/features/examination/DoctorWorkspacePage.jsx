@@ -467,19 +467,16 @@ const DoctorWorkspacePage = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 rounded-full text-xs font-semibold">
-                Phân hệ TV 3: Bàn làm việc Bác sĩ & Hồ sơ Bệnh án (EHR)
-              </span>
-              <span className="text-xs text-slate-400">
-                | Phụ trách: <strong>Vương Gia Khánh</strong>
+              <span className="inline-block px-3 py-1 bg-primary-50 text-primary-800 border border-primary-200 dark:bg-primary-950 dark:text-primary-200 dark:border-primary-800 rounded-md text-xs font-semibold">
+                Cổng Chuyên Môn Bác Sĩ
               </span>
             </div>
-            <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mt-2 flex items-center">
-              <Stethoscope className="w-7 h-7 mr-2.5 text-primary-600" />
-              Phòng Khám Bác Sĩ – Tiếp Nhận & Lập Bệnh Án Điện Tử
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-slate-100 mt-2.5 flex items-center">
+              <Stethoscope className="w-7 h-7 mr-2.5 text-primary-700 dark:text-primary-400 shrink-0" />
+              Bàn Làm Việc Bác Sĩ &amp; Hồ Sơ Bệnh Án
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Theo dõi hàng đợi khám, tiếp nhận ca khám, lập hoặc cập nhật hồ sơ bệnh án điện tử.
+            <p className="text-sm text-stone-500 dark:text-slate-400 mt-1">
+              Theo dõi hàng đợi khám theo ca, tiếp nhận bệnh nhân và lập hoặc cập nhật hồ sơ bệnh án điện tử.
             </p>
           </div>
 

@@ -241,14 +241,14 @@ const PharmacyInventoryPage = () => {
     <div className="space-y-6">
       <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 print:hidden">
         <div>
-          <span className="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 rounded-full text-xs font-semibold mb-2">
-            Quản lý Dược phẩm
+          <span className="inline-block px-3 py-1 bg-primary-50 text-primary-800 border border-primary-200 dark:bg-primary-950 dark:text-primary-200 dark:border-primary-800 rounded-md text-xs font-semibold mb-2">
+            Quản Lý Dược Lâm Sàng
           </span>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
-            Kho Thuốc & Kê Đơn Điện Tử
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-slate-100">
+            Kho Thuốc &amp; Kê Đơn Điện Tử
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Tra cứu tồn kho, cảnh báo thuốc sắp hết, kê đơn thuốc và duyệt xuất kho.
+          <p className="text-sm text-stone-500 dark:text-slate-400 mt-1">
+            Tra cứu tồn kho, kiểm soát cảnh báo thuốc sắp hết, kê đơn thuốc và duyệt xuất kho.
           </p>
         </div>
 

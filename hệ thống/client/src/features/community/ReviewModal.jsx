@@ -159,7 +159,7 @@ const ReviewModal = ({
             Cảm ơn bạn đã đóng góp đánh giá!
           </h4>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Phản hồi của bạn đã được ghi nhận và cập nhật vào điểm số uy tín của Bác sĩ trên MongoDB.
+            Phản hồi của bạn đã được ghi nhận và cập nhật vào điểm đánh giá chất lượng của Bác sĩ tại MedCare.
           </p>
         </div>
       ) : !isFixedDoctor && reviewableAppointments.length === 0 ? (

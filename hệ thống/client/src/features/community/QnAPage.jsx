@@ -21,6 +21,7 @@ import Input from '../../components/common/Input';
 import Loader from '../../components/common/Loader';
 import { useDebounce } from '../../hooks/useDebounce';
 import { useAuth } from '../../context/AuthContext';
+import { isStaffRole } from '../../utils/roleConfig';
 import axiosClient from '../../api/axiosClient';
 
 // Import các component con của phân hệ community
@@ -52,9 +53,16 @@ const DEFAULT_SPECIALTIES = [
  */
 const QnAPage = () => {
   const { user, isAuthenticated } = useAuth();
+  const staffUser = isAuthenticated && isStaffRole(user?.role);
 
   // State tab chuyển đổi: 'qna' | 'reviews' | 'history'
   const [activeTab, setActiveTab] = useState('qna');
+
+  useEffect(() => {
+    if (staffUser && activeTab === 'history') {
+      setActiveTab('qna');
+    }
+  }, [staffUser, activeTab]);
 
   // Danh mục chuyên khoa động lấy từ API /api/specialties của TV 1
   const [specialties, setSpecialties] = useState(DEFAULT_SPECIALTIES);
@@ -414,44 +422,60 @@ const QnAPage = () => {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      {/* Banner Giới Thiệu Phân Hệ */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-sky-50/40 to-blue-50/60 dark:from-slate-800 dark:via-slate-800 dark:to-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-700 p-6 sm:p-8 shadow-sm">
+      {/* Banner Diễn đàn Hỏi - Đáp & Đánh giá */}
+      <div className="relative overflow-hidden bg-white dark:bg-[#131C1B] rounded-2xl border border-stone-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-              Hỏi Đáp Sức Khỏe & Đánh Giá Phòng Khám
+            <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-700 dark:text-primary-400">
+              Cộng đồng Chăm sóc Sức khỏe MedCare
+            </span>
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-slate-100 tracking-tight">
+              Hỏi Đáp Y Khoa &amp; Đánh Giá Phòng Khám
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm text-stone-600 dark:text-slate-300 leading-relaxed">
               Nhận tư vấn y khoa chuẩn xác từ đội ngũ Bác sĩ chuyên khoa tại MedCare. Bệnh nhân sau buổi khám có thể gửi đánh giá xác thực để nâng cao chất lượng dịch vụ.
             </p>
           </div>
 
-          <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
-            <Button
-              variant="outline"
-              size="md"
-              onClick={handleOpenGenericReview}
-              className="bg-white/80 dark:bg-slate-800 hover:shadow-sm"
-            >
-              <Star className="w-4 h-4 mr-2 text-amber-500 fill-amber-400" />
-              Đánh giá bác sĩ sau khám
-            </Button>
-            <Button
-              variant="primary"
-              size="md"
-              onClick={() => {
-                if (!isAuthenticated) {
-                  alert('Vui lòng đăng nhập để đặt câu hỏi cho bác sĩ!');
-                  return;
-                }
-                setIsQuestionModalOpen(true);
-              }}
-              className="shadow-md shadow-primary-500/20"
-            >
-              <MessageSquarePlus className="w-4 h-4 mr-2" />
-              Đặt câu hỏi mới
-            </Button>
-          </div>
+          {staffUser ? (
+            <div className="px-4 py-2.5 rounded-xl bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-900 text-xs text-primary-900 dark:text-primary-200 shrink-0 max-w-xs">
+              <p className="font-semibold">
+                {user?.role === 'doctor'
+                  ? 'Chế độ Bác sĩ chuyên khoa'
+                  : 'Chế độ theo dõi nội bộ'}
+              </p>
+              <p className="mt-0.5 text-primary-700 dark:text-primary-300">
+                {user?.role === 'doctor'
+                  ? 'Chọn câu hỏi bên dưới để gửi phản hồi tư vấn trực tiếp cho bệnh nhân.'
+                  : 'Theo dõi diễn đàn tư vấn và phản hồi chất lượng khám chữa bệnh.'}
+              </p>
+            </div>
+          ) : (
+            <div className="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
+              <Button
+                variant="outline"
+                size="md"
+                onClick={handleOpenGenericReview}
+              >
+                <Star className="w-4 h-4 mr-2 text-amber-500 fill-amber-400" />
+                Đánh giá bác sĩ sau khám
+              </Button>
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => {
+                  if (!isAuthenticated) {
+                    alert('Vui lòng đăng nhập để đặt câu hỏi cho bác sĩ!');
+                    return;
+                  }
+                  setIsQuestionModalOpen(true);
+                }}
+              >
+                <MessageSquarePlus className="w-4 h-4 mr-2" />
+                Đặt câu hỏi mới
+              </Button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -503,30 +527,32 @@ const QnAPage = () => {
           </span>
         </button>
 
-        {/* Tab 3: Lịch sử khám của tôi */}
-        <button
-          type="button"
-          onClick={() => setActiveTab('history')}
-          className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all shrink-0 ${
-            activeTab === 'history'
-              ? 'bg-primary-600 text-white shadow-sm'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-          }`}
-        >
-          <CalendarCheck className="w-4 h-4 text-emerald-500" />
-          <span>Lịch sử khám của tôi</span>
-          {isAuthenticated && (
-            <span
-              className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                activeTab === 'history'
-                  ? 'bg-primary-700 text-white'
-                  : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-              }`}
-            >
-              {appointments.length}
-            </span>
-          )}
-        </button>
+        {/* Tab 3: Lịch sử khám của tôi (chỉ hiển thị cho Bệnh nhân & Khách) */}
+        {!staffUser && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('history')}
+            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl font-bold text-sm transition-all shrink-0 ${
+              activeTab === 'history'
+                ? 'bg-primary-600 text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            <CalendarCheck className="w-4 h-4 text-emerald-500" />
+            <span>Lịch sử khám của tôi</span>
+            {isAuthenticated && (
+              <span
+                className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                  activeTab === 'history'
+                    ? 'bg-primary-700 text-white'
+                    : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                {appointments.length}
+              </span>
+            )}
+          </button>
+        )}
       </div>
 
       {/* Thông báo lỗi nếu có */}
@@ -553,7 +579,7 @@ const QnAPage = () => {
       {/* Loading Spinner khi đang tải dữ liệu */}
       {loading && (
         <div className="py-12 flex justify-center">
-          <Loader size="lg" text="Đang đồng bộ dữ liệu từ MongoDB Atlas..." />
+          <Loader size="lg" text="Đang tải dữ liệu tư vấn y khoa..." />
         </div>
       )}
 

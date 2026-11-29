@@ -57,12 +57,16 @@ const AdminDashboardPage = () => {
 
   return (
     <div className="space-y-6">
-      <section className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
-        <span className="inline-block px-3 py-1 bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 rounded-full text-xs font-semibold mb-2">
-          Phân hệ TV 6: Quản trị Admin &amp; Thống kê Analytics
+      <section className="bg-white dark:bg-slate-800 rounded-2xl border border-stone-200 dark:border-slate-700 p-6 shadow-sm">
+        <span className="inline-block px-3 py-1 bg-primary-50 text-primary-800 border border-primary-200 dark:bg-primary-950 dark:text-primary-200 dark:border-primary-800 rounded-md text-xs font-semibold mb-2.5">
+          Cổng Quản Trị Điều Hành
         </span>
-        <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Bảng Điều Khiển Quản Trị &amp; Báo Cáo Y Tế</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Tổng hợp từ MongoDB Aggregation Pipeline và quản trị phân quyền nhân sự RBAC 4 vai trò. Số liệu phí khám là phí dự kiến của các ca hoàn tất có xác nhận cọc mô phỏng (không phải doanh thu ngân hàng thực thu).</p>
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 dark:text-slate-100">
+          Bảng Điều Khiển Quản Trị &amp; Báo Cáo Vận Hành
+        </h1>
+        <p className="text-sm text-stone-500 dark:text-slate-400 mt-1.5 max-w-3xl">
+          Theo dõi hiệu quả thăm khám, thống kê doanh thu dịch vụ dự kiến theo từng chuyên khoa và quản lý tài khoản nhân sự toàn hệ thống phòng khám MedCare.
+        </p>
       </section>
 
       <nav aria-label="Chức năng quản trị" className="inline-flex flex-wrap gap-2 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-1.5 shadow-sm">
@@ -107,10 +111,10 @@ const AdminDashboardPage = () => {
           {!loading && !error && analytics && (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <StatsCard label="Phí khám mô phỏng" value={`${analytics.summary.paidRevenue.toLocaleString('vi-VN')} đ`} helper={`Từ ${analytics.filters.from} đến ${analytics.filters.to}`} icon={DollarSign} tone="emerald" />
+                <StatsCard label="Doanh thu dịch vụ dự kiến" value={`${analytics.summary.paidRevenue.toLocaleString('vi-VN')} đ`} helper={`Từ ${analytics.filters.from} đến ${analytics.filters.to}`} icon={DollarSign} tone="emerald" />
                 <StatsCard label="Ca khám hoàn tất" value={`${analytics.summary.completedAppointments} ca`} helper="Lịch khám có trạng thái hoàn tất" icon={CalendarCheck} tone="primary" />
-                <StatsCard label="Bệnh nhân đã đăng ký" value={`${analytics.summary.patientCount} người`} helper={`${analytics.usersByRole.patient} tài khoản patient`} icon={Users} tone="sky" />
-                <StatsCard label="Bác sĩ & Dược sĩ" value={`${analytics.summary.staffCount} nhân sự`} helper={`RBAC: ${analytics.usersByRole.admin} admin`} icon={Shield} tone="purple" />
+                <StatsCard label="Bệnh nhân đã đăng ký" value={`${analytics.summary.patientCount} người`} helper={`${analytics.usersByRole.patient} tài khoản bệnh nhân`} icon={Users} tone="sky" />
+                <StatsCard label="Bác sĩ & Dược sĩ" value={`${analytics.summary.staffCount} nhân sự`} helper={`Bao gồm ${analytics.usersByRole.admin} quản trị viên`} icon={Shield} tone="purple" />
               </div>
               {analytics.revenueBySpecialty.length > 0 ? <RevenueBySpecialty items={analytics.revenueBySpecialty} /> : <DashboardEmpty />}
             </>
