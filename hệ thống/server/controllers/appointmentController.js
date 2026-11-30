@@ -314,7 +314,7 @@ exports.holdSlot = async (req, res, next) => {
           Math.floor((new Date(existingActive.holdingExpiresAt).getTime() - now.getTime()) / 1000)
         );
 
-        const vietQrUrl = `https://img.vietqr.io/image/MB-0987654321-compact2.png?amount=50000&addInfo=MEDCARE%20${existingActive._id.toString().slice(-6).toUpperCase()}&accountName=MEDCARE%20CLINIC`;
+        const vietQrUrl = `https://img.vietqr.io/image/MB-010120073369-compact2.png?amount=50000&addInfo=MEDCARE%20${existingActive._id.toString().slice(-6).toUpperCase()}&accountName=NGUYEN%20BINH%20MINH`;
 
         return res.status(200).json({
           success: true,
@@ -372,7 +372,7 @@ exports.holdSlot = async (req, res, next) => {
 
     // 5. Sinh link ảnh thanh toán VietQR chuẩn
     const bookingCode = newAppointment._id.toString().slice(-6).toUpperCase();
-    const vietQrUrl = `https://img.vietqr.io/image/MB-0987654321-compact2.png?amount=50000&addInfo=MEDCARE%20${bookingCode}&accountName=MEDCARE%20CLINIC`;
+    const vietQrUrl = `https://img.vietqr.io/image/MB-010120073369-compact2.png?amount=50000&addInfo=MEDCARE%20${bookingCode}&accountName=NGUYEN%20BINH%20MINH`;
 
     res.status(201).json({
       success: true,

@@ -74,7 +74,7 @@ const MyAppointmentsTab = ({ onStartBookingNew, onContinueHold }) => {
       : Date.now() + 300000;
     const secondsRemaining = Math.max(1, Math.floor((expiresAtMs - Date.now()) / 1000));
     const depositAmount = appt.depositAmount || 50000;
-    const vietQrUrl = `https://img.vietqr.io/image/MB-0987654321-compact2.png?amount=${depositAmount}&addInfo=MEDCARE%20${bookingCode}&accountName=MEDCARE%20CLINIC`;
+    const vietQrUrl = `https://img.vietqr.io/image/MB-010120073369-compact2.png?amount=${depositAmount}&addInfo=MEDCARE%20${bookingCode}&accountName=NGUYEN%20BINH%20MINH`;
 
     dispatch(
       selectDoctor({

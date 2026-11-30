@@ -128,8 +128,8 @@ const ChatSession = ({ user, isAuthenticated }) => {
       dispatch(selectDoctor({ id: booking.option.doctorId, doctorId: booking.option.doctorId, name: booking.option.doctorName, specialty: booking.option.specialty, fee: booking.option.fee }));
       dispatch(selectDate(booking.option.date)); dispatch(selectSlot(booking.option.timeSlot));
       dispatch(setPatientInfo({ fullName: user.fullName, phone: booking.phone, email: user.email || '', symptoms: booking.symptoms }));
-      dispatch(setHoldingInfo({ ...response.data, paymentMode: 'demo' })); dispatch(setStep(3));
-      setMessages((current) => [...current, { role: 'assistant', content: 'Đã giữ chỗ thành công. Vui lòng kiểm tra thông tin và xác nhận đặt lịch khám.', localOnly: true }]);
+      dispatch(setHoldingInfo({ ...response.data, paymentMode: 'vietqr' })); dispatch(setStep(3));
+      setMessages((current) => [...current, { role: 'assistant', content: 'Đã giữ chỗ thành công. Vui lòng quét mã VietQR chuyển khoản cọc và xác nhận đặt lịch khám.', localOnly: true }]);
       setPendingBooking(null); setPhase('chat'); setOpen(false); navigate('/booking');
     } catch (err) {
       setError(`${err.message} Bạn có thể thử lại hoặc chọn lịch khác.`);
@@ -232,10 +232,13 @@ const ChatSession = ({ user, isAuthenticated }) => {
     catch (err) { setError(err.message); } finally { setBusy(false); }
   };
   const resume = (hold) => {
+    const bookingCode = String(hold._id || '').slice(-6).toUpperCase();
+    const depositAmount = hold.depositAmount || 50000;
+    const vietQrUrl = `https://img.vietqr.io/image/MB-010120073369-compact2.png?amount=${depositAmount}&addInfo=MEDCARE%20${bookingCode}&accountName=NGUYEN%20BINH%20MINH`;
     dispatch(selectDoctor({ id: hold.doctorId?._id, doctorId: hold.doctorId?._id, name: hold.doctorId?.fullName, specialty: hold.doctorProfileId?.specialtyId?.name, fee: hold.fee }));
     dispatch(selectDate(hold.date)); dispatch(selectSlot(hold.timeSlot));
     dispatch(setPatientInfo({ fullName: hold.patientName, phone: hold.patientPhone }));
-    dispatch(setHoldingInfo({ appointmentId: hold._id, holdingExpiresAt: hold.holdingExpiresAt, depositAmount: hold.depositAmount, paymentMode: 'demo' }));
+    dispatch(setHoldingInfo({ appointmentId: hold._id, bookingCode, holdingExpiresAt: hold.holdingExpiresAt, depositAmount, vietQrUrl, paymentMode: 'vietqr' }));
     dispatch(setStep(3)); setOpen(false); navigate('/booking');
   };
   return <>

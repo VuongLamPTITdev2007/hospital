@@ -33,7 +33,7 @@ const BookingPage = () => {
   }, [searchParams]);
 
   useEffect(() => {
-    if (step === 3 && holdingInfo?.paymentMode === 'demo') setActiveTab('booking');
+    if (step === 3 && holdingInfo) setActiveTab('booking');
   }, [step, holdingInfo]);
 
   const handleTabChange = (tab) => {

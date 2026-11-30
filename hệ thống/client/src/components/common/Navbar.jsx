@@ -51,17 +51,15 @@ const Navbar = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `relative inline-flex items-center px-3 py-2 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${
-      isActive
-        ? 'text-primary-800 dark:text-primary-200 bg-primary-50/90 dark:bg-primary-950/70 font-semibold'
-        : 'text-stone-600 dark:text-slate-300 hover:text-primary-800 dark:hover:text-primary-200 hover:bg-stone-100/80 dark:hover:bg-slate-800/80'
+    `relative inline-flex items-center px-3 py-2 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap ${isActive
+      ? 'text-primary-800 dark:text-primary-200 bg-primary-50/90 dark:bg-primary-950/70 font-semibold'
+      : 'text-stone-600 dark:text-slate-300 hover:text-primary-800 dark:hover:text-primary-200 hover:bg-stone-100/80 dark:hover:bg-slate-800/80'
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
-    `flex items-center px-3.5 py-2.5 text-sm font-medium rounded-lg transition-colors ${
-      isActive
-        ? 'text-primary-800 dark:text-primary-200 bg-primary-50 dark:bg-primary-950/60 font-semibold'
-        : 'text-stone-700 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800'
+    `flex items-center px-3.5 py-2.5 text-sm font-medium rounded-lg transition-colors ${isActive
+      ? 'text-primary-800 dark:text-primary-200 bg-primary-50 dark:bg-primary-950/60 font-semibold'
+      : 'text-stone-700 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-800'
     }`;
 
   return (
@@ -72,7 +70,7 @@ const Navbar = () => {
           <div className="flex items-center space-x-5">
             <span className="inline-flex items-center">
               <MapPin className="w-3.5 h-3.5 mr-1.5 text-primary-300" />
-              Số 1 Tôn Thất Tùng, Đống Đa, Hà Nội
+              Số 300 Kim Mã, phường Giảng Võ, Hà Nội
             </span>
             <span className="inline-flex items-center text-primary-200/80">
               <Clock className="w-3.5 h-3.5 mr-1.5 text-primary-300" />

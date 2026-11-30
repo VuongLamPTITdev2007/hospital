@@ -116,11 +116,11 @@ const ClinicFooter = () => {
             <ul className="space-y-2.5 text-xs text-stone-600 dark:text-slate-400">
               <li className="flex items-start">
                 <MapPin className="w-3.5 h-3.5 mr-2 mt-0.5 text-primary-700 dark:text-primary-400 shrink-0" />
-                <span>Số 1 Tôn Thất Tùng, Phường Kim Liên, Quận Đống Đa, TP. Hà Nội</span>
+                <span>Số 300 Kim Mã, phường Giảng Võ, Hà Nội </span>
               </li>
               <li className="flex items-center">
                 <Phone className="w-3.5 h-3.5 mr-2 text-primary-700 dark:text-primary-400 shrink-0" />
-                <span>Hotline đặt lịch: <strong className="text-stone-800 dark:text-slate-200">1900 6886</strong></span>
+                <span>Hotline đặt lịch: <strong className="text-stone-800 dark:text-slate-200">6677 1508</strong></span>
               </li>
               <li className="flex items-center">
                 <Mail className="w-3.5 h-3.5 mr-2 text-primary-700 dark:text-primary-400 shrink-0" />

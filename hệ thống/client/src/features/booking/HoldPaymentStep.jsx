@@ -59,7 +59,7 @@ const HoldPaymentStep = () => {
   const bookingCode = holdingInfo?.bookingCode || holdingInfo?.appointmentId?.slice(-6).toUpperCase() || 'MED2026';
   const qrUrl =
     holdingInfo?.vietQrUrl ||
-    `https://img.vietqr.io/image/MB-0987654321-compact2.png?amount=50000&addInfo=MEDCARE%20${bookingCode}&accountName=MEDCARE%20CLINIC`;
+    `https://img.vietqr.io/image/MB-010120073369-compact2.png?amount=${Number(holdingInfo?.depositAmount ?? depositAmount)}&addInfo=MEDCARE%20${bookingCode}&accountName=NGUYEN%20BINH%20MINH`;
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text);
@@ -229,10 +229,10 @@ const HoldPaymentStep = () => {
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-500">Số tài khoản:</span>
                 <div className="flex items-center space-x-1.5 font-mono font-bold text-slate-800 dark:text-slate-200">
-                  <span>0987654321</span>
+                  <span>010120073369</span>
                   <button
                     type="button"
-                    onClick={() => copyToClipboard('0987654321')}
+                    onClick={() => copyToClipboard('010120073369')}
                     className="text-primary-600 hover:text-primary-700"
                     title="Sao chép STK"
                   >
@@ -242,7 +242,7 @@ const HoldPaymentStep = () => {
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-500">Chủ tài khoản:</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">MEDCARE CLINIC</span>
+                <span className="font-bold text-slate-800 dark:text-slate-200">NGUYEN BINH MINH</span>
               </div>
               <div className="flex justify-between items-center text-xs">
                 <span className="text-slate-500">Số tiền cọc giữ chỗ:</span>
