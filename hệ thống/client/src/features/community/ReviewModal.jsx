@@ -4,7 +4,7 @@ import Modal from '../../components/common/Modal';
 import Button from '../../components/common/Button';
 import StarRating from './StarRating';
 
-// Định dạng ngày khám hiển thị gọn trong dropdown
+
 const formatAppointmentDate = (dateStr) => {
   if (!dateStr) return '';
   const d = new Date(dateStr);
@@ -12,13 +12,8 @@ const formatAppointmentDate = (dateStr) => {
   return d.toLocaleDateString('vi-VN');
 };
 
-/**
- * Component: ReviewModal
- * Form đánh giá chất lượng ca khám 1-5 sao và nhận xét phản hồi bác sĩ
- * - Nếu nhận prop `doctor`: Hiển thị cố định thông tin bác sĩ và mã ca khám đó.
- * - Nếu không có prop `doctor`: Hiển thị dropdown chọn từ danh sách ca khám thực tế đủ điều kiện (`reviewableAppointments`).
- * - Validation: Bắt buộc có ca khám hợp lệ, số sao từ 1-5, nhận xét tối thiểu 10 ký tự.
- */
+
+
 const ReviewModal = ({
   isOpen,
   onClose,
@@ -35,12 +30,12 @@ const ReviewModal = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  // Xác định xem bác sĩ có được truyền cố định từ prop hay không
+
   const isFixedDoctor = Boolean(doctor && (doctor.name || doctor.doctorName));
   const fixedDoctorName = doctor ? (doctor.name || doctor.doctorName) : '';
   const fixedDoctorSpecialty = doctor ? (doctor.specialty || 'Chuyên khoa') : '';
 
-  // Khởi tạo lại trạng thái form mỗi khi mở modal
+
   useEffect(() => {
     if (isOpen) {
       if (isFixedDoctor) {
@@ -60,7 +55,7 @@ const ReviewModal = ({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // 1. Kiểm tra hợp lệ ca khám & bác sĩ
+
     let targetAppointmentId = appointmentId || doctor?.appointmentId;
     let activeDoctor = null;
 
@@ -95,13 +90,13 @@ const ReviewModal = ({
       return;
     }
 
-    // 2. Kiểm tra hợp lệ số sao
+
     if (!rating || rating < 1 || rating > 5) {
       setError('Vui lòng chọn số sao đánh giá từ 1 đến 5.');
       return;
     }
 
-    // 3. Kiểm tra nhận xét tối thiểu 10 ký tự
+
     const trimmedComment = comment.trim();
     if (!trimmedComment) {
       setError('Vui lòng nhập nhận xét về buổi khám.');
@@ -188,7 +183,7 @@ const ReviewModal = ({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Thông tin bác sĩ: Cố định nếu có prop doctor, Dropdown ca khám thực tế nếu không có */}
+          
           {isFixedDoctor ? (
             <div className="p-3.5 bg-slate-50 dark:bg-slate-700/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
               <div>
@@ -234,7 +229,7 @@ const ReviewModal = ({
             </div>
           )}
 
-          {/* Quy chuẩn chống spam */}
+          
           <div className="flex items-start space-x-2 text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-lg border border-amber-200 dark:border-amber-900/60">
             <ShieldCheck className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
             <span>
@@ -242,7 +237,7 @@ const ReviewModal = ({
             </span>
           </div>
 
-          {/* Thông báo lỗi Validation */}
+          
           {error && (
             <div className="p-2.5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg flex items-center text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="w-4 h-4 mr-1.5 shrink-0" />
@@ -250,7 +245,7 @@ const ReviewModal = ({
             </div>
           )}
 
-          {/* Chọn số sao tương tác */}
+          
           <div className="space-y-1.5 text-center flex flex-col items-center py-2">
             <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
               Mức độ hài lòng của bạn:
@@ -267,7 +262,7 @@ const ReviewModal = ({
             />
           </div>
 
-          {/* Nhận xét chi tiết */}
+          
           <div className="space-y-1">
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Nhận xét chi tiết về chuyên môn & thái độ <span className="text-red-500">*</span>
@@ -290,7 +285,7 @@ const ReviewModal = ({
             </div>
           </div>
 
-          {/* Nút hành động */}
+          
           <div className="flex items-center justify-end space-x-2 pt-2 border-t border-slate-100 dark:border-slate-700">
             <Button variant="outline" size="sm" type="button" onClick={onClose} disabled={isSubmitting}>
               Đóng

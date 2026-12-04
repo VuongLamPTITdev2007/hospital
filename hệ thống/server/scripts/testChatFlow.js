@@ -84,7 +84,7 @@ const run = async () => {
     });
     const baseUrl = `http://127.0.0.1:${server.address().port}`;
 
-    // 1. Kiểm tra 3 tool hiện hành và tool cũ đã bị loại bỏ
+
     const toolNames = schemas.map((item) => item.function.name);
     assert(toolNames.includes('find_available_doctors'), 'Thiếu schema tool find_available_doctors.');
     assert(toolNames.includes('search_doctors'), 'Thiếu schema tool search_doctors.');
@@ -96,7 +96,7 @@ const run = async () => {
     const deprecatedResult = await execute('get_available_slots', {});
     assert(deprecatedResult.error, 'Tool cũ get_available_slots phải bị từ chối.');
 
-    // 2. Tra lịch trống động với find_available_doctors (không hardcode ngày)
+
     const earliestResult = await execute('find_available_doctors', { query: 'Tim mạch', earliest: true });
     assert(
       Array.isArray(earliestResult.options) && earliestResult.options.length > 0,
@@ -106,7 +106,7 @@ const run = async () => {
     assert(validDate(chosen.date), `Ngày trả về không hợp lệ: ${chosen.date}`);
     assert(validSlot(chosen.timeSlot), `Khung giờ chưa chuẩn hóa HH:mm-HH:mm: ${chosen.timeSlot}`);
 
-    // 3. Kiểm tra nhận diện chọn ca bằng lời (select_displayed_slot) & chặn dữ liệu riêng tư (chatPrivacy)
+
     const parsedIntent = readSelectionIntent({ slotNumber: 1 });
     assert.deepEqual(parsedIntent, { slotNumber: 1 });
 
@@ -123,7 +123,7 @@ const run = async () => {
     });
     assert.equal(privacyRes.status, 400, 'Tin nhắn chứa số điện thoại phải bị chatPrivacy chặn 400.');
 
-    // 4. Kiểm tra luồng ký token giữ chỗ, bảo vệ quyền sở hữu (403) và chống trùng lịch (409)
+
     const search = beginSearch();
     const optionId = signSearchResult('chat-slot', search, chosen);
 
@@ -179,7 +179,7 @@ const run = async () => {
     });
     assert.equal(conflictHold.status, 409, `Trùng ca phải trả về 409, nhận được ${conflictHold.status}`);
 
-    // 5. Xác nhận slot đang giữ không còn hiển thị là trống và gợi ý ca thay thế hoạt động
+
     const afterHoldSlots = await execute('find_available_doctors', {
       doctorId: chosen.doctorId,
       date: chosen.date

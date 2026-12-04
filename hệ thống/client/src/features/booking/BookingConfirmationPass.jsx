@@ -37,7 +37,7 @@ const BookingConfirmationPass = ({ onGoToMyAppointments }) => {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      {/* Banner Thành công */}
+      
       <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-2xl p-6 text-center shadow-sm">
         <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
           <CheckCircle2 className="w-10 h-10" />
@@ -50,9 +50,9 @@ const BookingConfirmationPass = ({ onGoToMyAppointments }) => {
         </p>
       </div>
 
-      {/* Phiếu Khám Bệnh Điện Tử (E-Appointment Pass) */}
+      
       <div className="bg-white dark:bg-slate-800 rounded-2xl border-2 border-primary-500 shadow-xl overflow-hidden print:border-black">
-        {/* Header Phiếu */}
+        
         <div className="bg-gradient-to-r from-primary-600 to-primary-800 text-white p-5 flex items-center justify-between">
           <div>
             <span className="text-[10px] uppercase font-bold tracking-widest bg-white/20 px-2 py-0.5 rounded">
@@ -66,9 +66,9 @@ const BookingConfirmationPass = ({ onGoToMyAppointments }) => {
           </div>
         </div>
 
-        {/* Nội dung chi tiết */}
+        
         <div className="p-6 space-y-5">
-          {/* Thông tin Bác sĩ */}
+          
           <div className="flex items-start space-x-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
             <div className="w-12 h-12 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center flex-shrink-0">
               <Stethoscope className="w-6 h-6" />
@@ -87,7 +87,7 @@ const BookingConfirmationPass = ({ onGoToMyAppointments }) => {
             </div>
           </div>
 
-          {/* Thời gian khám */}
+          
           <div className="grid grid-cols-2 gap-3">
             <div className="p-3.5 rounded-xl bg-primary-50/50 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-900 text-center">
               <span className="text-xs text-slate-500 flex items-center justify-center">
@@ -108,7 +108,7 @@ const BookingConfirmationPass = ({ onGoToMyAppointments }) => {
             </div>
           </div>
 
-          {/* Thông tin Bệnh nhân & Tài chính */}
+          
           <div className="p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-slate-500">Họ tên người khám:</span>
@@ -134,7 +134,7 @@ const BookingConfirmationPass = ({ onGoToMyAppointments }) => {
             </div>
           </div>
 
-          {/* Lời dặn */}
+          
           <div className="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-800 text-[11px] text-amber-800 dark:text-amber-300 flex items-start space-x-2">
             <ShieldCheck className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
             <span>
@@ -143,14 +143,14 @@ const BookingConfirmationPass = ({ onGoToMyAppointments }) => {
           </div>
         </div>
 
-        {/* Footer Phiếu */}
+        
         <div className="bg-slate-50 dark:bg-slate-900 px-6 py-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-slate-400">
           <span>Hệ thống Quản trị Y tế MedCare 2026</span>
           <span className="font-mono">STATUS: CONFIRMED</span>
         </div>
       </div>
 
-      {/* Hành động */}
+      
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
         <Button
           type="button"

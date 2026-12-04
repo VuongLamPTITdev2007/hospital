@@ -57,7 +57,7 @@ const BookingPage = () => {
         </div>
       )}
 
-      {/* Banner Đặt Lịch Khám Bệnh */}
+      
       <div className="bg-primary-900 dark:bg-[#082420] border border-primary-800 rounded-2xl p-6 sm:p-8 text-white shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2">
@@ -74,7 +74,7 @@ const BookingPage = () => {
             </p>
           </div>
 
-          {/* Navigation Tabs */}
+          
           <div className="flex bg-white/10 border border-white/15 p-1 rounded-xl self-start md:self-center shrink-0">
             <button
               onClick={() => handleTabChange('booking')}
@@ -100,22 +100,22 @@ const BookingPage = () => {
         </div>
       </div>
 
-      {/* Main Content Area */}
+      
       {activeTab === 'booking' ? (
         <div className="space-y-6">
-          {/* Multi-step Stepper */}
+          
           <BookingStepWizard currentStep={step} demoPayment={demoPayment} />
 
-          {/* Step 1: Chọn Bác sĩ, Ngày & Khung giờ Slot */}
+          
           {step === 1 && <DoctorSlotSelector />}
 
-          {/* Step 2: Form thông tin người khám */}
+          
           {step === 2 && <PatientInfoForm />}
 
-          {/* Step 3: Giữ chỗ 5 phút & Thanh toán cọc VietQR */}
+          
           {step === 3 && <HoldPaymentStep key={demoPayment ? holdingInfo.appointmentId : 'manual'} />}
 
-          {/* Step 4: Phiếu xác nhận đặt lịch & E-Ticket Pass */}
+          
           {step === 4 && (
             <BookingConfirmationPass onGoToMyAppointments={() => setActiveTab('history')} />
           )}

@@ -4,10 +4,10 @@ const User = require('../models/User');
 const Specialty = require('../models/Specialty');
 const Review = require('../models/Review');
 
-// Escape ký tự đặc biệt trước khi đưa vào RegExp để tránh lỗi cú pháp khi tìm kiếm
+
 const escapeRegex = (str) => String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// Dữ liệu Bác sĩ Hà Nội in-memory để phục vụ API ngay cả khi MongoDB offline
+
 const HANOI_DOCTORS_DATA = [
   {
     _id: 'doc_lanhieu',
@@ -189,7 +189,7 @@ const HANOI_DOCTORS_DATA = [
   }
 ];
 
-// Hàm lọc và phân trang in-memory
+
 const getMockFilteredDoctors = (params) => {
   const { search, specialty, sortBy, page = 1, limit = 6 } = params;
   let filtered = [...HANOI_DOCTORS_DATA];
@@ -228,12 +228,10 @@ const getMockFilteredDoctors = (params) => {
   };
 };
 
-// @desc    Lấy danh sách bác sĩ với Tìm kiếm, Lọc & Phân trang
-// @route   GET /api/doctors
-// @access  Public
+
 exports.getDoctors = async (req, res, next) => {
   try {
-    // Nếu MongoDB đang kết nối
+
     if (mongoose.connection.readyState === 1) {
       const {
         search,
@@ -328,7 +326,7 @@ exports.getDoctors = async (req, res, next) => {
       }
     }
 
-    // Nếu MongoDB offline hoặc chưa nạp dữ liệu: Phục vụ dữ liệu Hà Nội in-memory
+
     const result = getMockFilteredDoctors(req.query);
     return res.status(200).json(result);
   } catch (error) {
@@ -340,9 +338,7 @@ exports.getDoctors = async (req, res, next) => {
   }
 };
 
-// @desc    Lấy chi tiết bác sĩ
-// @route   GET /api/doctors/:id
-// @access  Public
+
 exports.getDoctorById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -378,7 +374,7 @@ exports.getDoctorById = async (req, res, next) => {
         });
       }
 
-      // Hỗ trợ xem chi tiết các mã demo tĩnh (doc_lanhieu...) nếu trùng khớp chính xác
+
       const matchedStatic = HANOI_DOCTORS_DATA.find(d => d._id === id);
       if (!matchedStatic) {
         return res.status(404).json({
@@ -388,7 +384,7 @@ exports.getDoctorById = async (req, res, next) => {
       }
     }
 
-    // Fallback in-memory khi MongoDB offline hoặc truy vấn đúng mã tĩnh
+
     const foundDoctor = HANOI_DOCTORS_DATA.find(d => d._id === id);
     if (!foundDoctor) {
       return res.status(404).json({
@@ -424,9 +420,7 @@ exports.getDoctorById = async (req, res, next) => {
   }
 };
 
-// @desc    Cập nhật hồ sơ bác sĩ
-// @route   PUT /api/doctors/:id
-// @access  Private (Doctor hoặc Admin)
+
 exports.updateDoctorProfile = async (req, res, next) => {
   try {
     const { id } = req.params;

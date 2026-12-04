@@ -303,7 +303,7 @@ const MyAppointmentsTab = ({ onStartBookingNew, onContinueHold }) => {
         </div>
       )}
 
-      {/* Modal xác nhận hủy lịch hẹn / hủy giữ chỗ đồng bộ giao diện */}
+      
       <Modal
         isOpen={Boolean(cancelTarget)}
         onClose={closeCancelModal}

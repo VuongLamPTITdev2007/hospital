@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-// Lấy chuỗi ngày YYYY-MM-DD theo múi giờ Việt Nam (Asia/Ho_Chi_Minh)
+
 export const getVietnamDateString = (offsetDays = 0) => {
   const vnTodayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
   if (offsetDays === 0) return vnTodayStr;
@@ -9,11 +9,11 @@ export const getVietnamDateString = (offsetDays = 0) => {
   return target.toISOString().slice(0, 10);
 };
 
-// Mặc định chọn ngày mai theo giờ Việt Nam để thuận tiện đặt lịch
+
 const getDefaultBookingDate = () => getVietnamDateString(1);
 
 const initialState = {
-  step: 1, // 1: Chọn bác sĩ & khung giờ -> 2: Thông tin bệnh nhân -> 3: Giữ chỗ & Cọc VietQR -> 4: Thành công
+  step: 1,
   selectedDoctor: null,
   selectedDate: getDefaultBookingDate(),
   selectedSlot: '',
@@ -26,8 +26,8 @@ const initialState = {
     symptoms: ''
   },
   depositAmount: 50000,
-  holdingInfo: null, // Lưu thông tin phiên giữ chỗ: { appointmentId, bookingCode, holdingExpiresAt, secondsRemaining, vietQrUrl }
-  confirmedBooking: null // Dữ liệu phiếu hẹn sau khi xác nhận cọc thành công
+  holdingInfo: null,
+  confirmedBooking: null
 };
 
 const bookingSlice = createSlice({
@@ -41,7 +41,7 @@ const bookingSlice = createSlice({
         state.selectedSlot = '';
         return;
       }
-      // Chuẩn hóa thông tin bác sĩ để tương thích giữa DoctorList/DoctorDetail (DoctorProfile) và BookingPage
+
       const normalizedId = payload.doctorId || payload.userId?._id || payload.userId || payload.id || payload._id;
       state.selectedDoctor = {
         ...payload,
@@ -53,11 +53,11 @@ const bookingSlice = createSlice({
         avatar: payload.avatar || payload.userId?.avatar,
         fee: payload.fee ?? payload.consultationFee ?? 350000
       };
-      state.selectedSlot = ''; // Reset slot khi đổi bác sĩ
+      state.selectedSlot = '';
     },
     selectDate: (state, action) => {
       state.selectedDate = action.payload;
-      state.selectedSlot = ''; // Reset slot khi đổi ngày
+      state.selectedSlot = '';
     },
     selectSlot: (state, action) => {
       state.selectedSlot = action.payload;

@@ -38,7 +38,7 @@ const LoginPage = () => {
   return (
     <div className="max-w-5xl mx-auto my-6 sm:my-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-stone-200 dark:border-slate-800 bg-white dark:bg-[#131C1B] shadow-[0_12px_36px_rgba(6,46,41,0.08)]">
-        {/* Left Clinical Editorial Panel */}
+        
         <aside className="lg:col-span-5 bg-primary-900 dark:bg-[#07221E] text-white p-8 sm:p-10 flex flex-col justify-between">
           <div className="space-y-6">
             <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-200">
@@ -79,7 +79,7 @@ const LoginPage = () => {
           </div>
         </aside>
 
-        {/* Right Form Panel */}
+        
         <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
           <div className="max-w-md w-full mx-auto">
             <div className="space-y-1.5 mb-7">

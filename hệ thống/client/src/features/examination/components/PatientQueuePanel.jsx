@@ -34,7 +34,7 @@ const PatientQueuePanel = ({
         </span>
       </div>
 
-      {/* Thanh tìm kiếm tiếng Việt không dấu */}
+      
       <div className="relative">
         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
@@ -47,7 +47,7 @@ const PatientQueuePanel = ({
         />
       </div>
 
-      {/* Bộ lọc nhanh theo trạng thái ca khám */}
+      
       <div className="grid grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-900/70 p-1 rounded-xl">
         {STATUS_TABS.map((tab) => {
           const isActive = statusFilter === tab.key;
@@ -69,7 +69,7 @@ const PatientQueuePanel = ({
         })}
       </div>
 
-      {/* Trạng thái Loading / Lỗi / Danh sách rỗng / Danh sách ca khám */}
+      
       <div className="space-y-2.5 max-h-[560px] overflow-y-auto pr-1">
         {loading ? (
           <div className="py-8">

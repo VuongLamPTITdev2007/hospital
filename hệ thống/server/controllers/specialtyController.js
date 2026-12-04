@@ -12,9 +12,7 @@ const FALLBACK_SPECIALTIES = [
   { _id: 's8', name: 'Hô hấp - Phổi', description: 'Điều trị hen suyễn, COPD, viêm phổi và ho kéo dài.', icon: 'Stethoscope' }
 ];
 
-// @desc    Lấy danh sách tất cả chuyên khoa
-// @route   GET /api/specialties
-// @access  Public
+
 exports.getSpecialties = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState === 1) {
@@ -28,14 +26,14 @@ exports.getSpecialties = async (req, res, next) => {
       }
     }
 
-    // Fallback data nếu MongoDB rỗng hoặc offline
+
     return res.status(200).json({
       success: true,
       count: FALLBACK_SPECIALTIES.length,
       data: FALLBACK_SPECIALTIES
     });
   } catch (error) {
-    // Vẫn trả về danh mục dự phòng thay vì lỗi
+
     return res.status(200).json({
       success: true,
       count: FALLBACK_SPECIALTIES.length,
@@ -44,9 +42,7 @@ exports.getSpecialties = async (req, res, next) => {
   }
 };
 
-// @desc    Lấy chi tiết chuyên khoa
-// @route   GET /api/specialties/:id
-// @access  Public
+
 exports.getSpecialtyById = async (req, res, next) => {
   try {
     if (mongoose.connection.readyState === 1) {
@@ -63,9 +59,7 @@ exports.getSpecialtyById = async (req, res, next) => {
   }
 };
 
-// @desc    Tạo chuyên khoa mới
-// @route   POST /api/specialties
-// @access  Private (Admin)
+
 exports.createSpecialty = async (req, res, next) => {
   try {
     const { name, description, icon } = req.body;

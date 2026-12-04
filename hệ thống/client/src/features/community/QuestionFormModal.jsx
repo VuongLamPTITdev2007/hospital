@@ -16,11 +16,8 @@ const SPECIALTY_OPTIONS = [
   'Mắt'
 ];
 
-/**
- * Component: QuestionFormModal
- * Form controlled có bắt lỗi (validation) dùng để đặt câu hỏi mới cho bác sĩ
- * Hỗ trợ nhận danh sách chuyên khoa động từ API /api/specialties của TV 1
- */
+
+
 const QuestionFormModal = ({
   isOpen,
   onClose,
@@ -67,7 +64,7 @@ const QuestionFormModal = ({
 
   const handleChange = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
-    // Xóa lỗi ngay khi người dùng bắt đầu sửa
+
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: '' }));
     }
@@ -79,7 +76,7 @@ const QuestionFormModal = ({
 
     setIsSubmitting(true);
     try {
-      // Phân tách tags từ chuỗi dấu phẩy
+
       const tagList = formData.tags
         .split(',')
         .map((t) => t.trim())
@@ -95,7 +92,7 @@ const QuestionFormModal = ({
 
       await onSubmitQuestion(payload);
       
-      // Reset form khi thành công
+
       setFormData({
         title: '',
         specialty: 'Đa khoa',
@@ -136,7 +133,7 @@ const QuestionFormModal = ({
           </p>
         </div>
 
-        {/* Tiêu đề */}
+        
         <Input
           label="Tiêu đề câu hỏi"
           placeholder="VD: Bé 3 tuổi bị sốt cao kèm phát ban đỏ..."
@@ -146,7 +143,7 @@ const QuestionFormModal = ({
           required
         />
 
-        {/* Chọn Chuyên khoa */}
+        
         <div className="space-y-1">
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
             Chuyên khoa tư vấn <span className="text-red-500">*</span>
@@ -167,7 +164,7 @@ const QuestionFormModal = ({
           )}
         </div>
 
-        {/* Nội dung chi tiết */}
+        
         <div className="space-y-1">
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
             Nội dung chi tiết triệu chứng <span className="text-red-500">*</span>
@@ -192,7 +189,7 @@ const QuestionFormModal = ({
           )}
         </div>
 
-        {/* Tags */}
+        
         <Input
           label="Từ khóa tìm kiếm (Tags - phân cách bởi dấu phẩy)"
           placeholder="VD: sot-cao, tre-nho, phat-ban"
@@ -201,7 +198,7 @@ const QuestionFormModal = ({
           helperText="Giúp người khác gặp triệu chứng tương tự dễ dàng tra cứu."
         />
 
-        {/* Đăng ẩn danh */}
+        
         <div className="flex items-center space-x-2 pt-1">
           <input
             type="checkbox"
@@ -215,7 +212,7 @@ const QuestionFormModal = ({
           </label>
         </div>
 
-        {/* Actions */}
+        
         <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-100 dark:border-slate-700">
           <Button variant="outline" type="button" onClick={onClose} disabled={isSubmitting}>
             Hủy bỏ

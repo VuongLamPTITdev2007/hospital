@@ -28,7 +28,7 @@ import PatientHistoryModal from './components/PatientHistoryModal';
 
 const DEFAULT_MEDICAL_HISTORY = 'Không có tiền sử dị ứng hoặc bệnh nền đặc biệt';
 
-// Chuẩn hóa tiếng Việt (bỏ dấu & viết thường) để tìm được cả "Thùy", "Thuỳ" lẫn "thuy"
+
 const normalizeText = (str = '') =>
   str
     .normalize('NFD')
@@ -43,7 +43,7 @@ const DoctorWorkspacePage = () => {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
 
-  // State danh sách hàng đợi thực từ server & bộ lọc
+
   const [patients, setPatients] = useState([]);
   const [activePatient, setActivePatient] = useState(null);
   const [loadingQueue, setLoadingQueue] = useState(true);
@@ -51,10 +51,10 @@ const DoctorWorkspacePage = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
 
-  // Trì hoãn từ khóa tìm kiếm 350ms để tránh lọc lại liên tục mỗi lần gõ phím
+
   const debouncedSearch = useDebounce(searchTerm, 350);
 
-  // State các trường của form bệnh án điện tử (controlled inputs)
+
   const [editingRecordId, setEditingRecordId] = useState(null);
   const [loadingRecord, setLoadingRecord] = useState(false);
   const [symptoms, setSymptoms] = useState('');
@@ -64,13 +64,13 @@ const DoctorWorkspacePage = () => {
   const [attachedImages, setAttachedImages] = useState([]);
   const [newImageUrl, setNewImageUrl] = useState('');
 
-  // State xử lý lưu, xóa, chuyển trạng thái và thông báo
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null);
 
-  // State các Modal phụ
+
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [patientHistory, setPatientHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -78,7 +78,7 @@ const DoctorWorkspacePage = () => {
   const [previewImage, setPreviewImage] = useState(null);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
-  // Tải danh sách hàng đợi khám bệnh từ server (không che giấu lỗi bằng dữ liệu giả)
+
   const fetchDoctorQueue = useCallback(async () => {
     setLoadingQueue(true);
     setQueueError('');
@@ -113,7 +113,7 @@ const DoctorWorkspacePage = () => {
     };
   }, [fetchDoctorQueue]);
 
-  // Tự động nạp hồ sơ bệnh án cũ lên form nếu ca khám đã có bệnh án (hỗ trợ xem & chỉnh sửa PUT)
+
   useEffect(() => {
     let isMounted = true;
     const appointmentId = activePatient?._id || activePatient?.appointmentId;
@@ -175,7 +175,7 @@ const DoctorWorkspacePage = () => {
 
     loadExistingRecord();
 
-    // Cleanup tránh ghi đè form bằng response cũ khi bác sĩ bấm chuyển bệnh nhân nhanh
+
     return () => {
       isMounted = false;
     };
@@ -186,7 +186,7 @@ const DoctorWorkspacePage = () => {
     setStatusMessage(null);
   };
 
-  // Tính thống kê ca khám trong ngày bằng useMemo
+
   const stats = useMemo(() => {
     const total = patients.length;
     const waiting = patients.filter((p) => p.status === 'waiting' || p.status === 'confirmed').length;
@@ -196,7 +196,7 @@ const DoctorWorkspacePage = () => {
     return { total, waiting, inProgress, completed, rate };
   }, [patients]);
 
-  // Lọc danh sách theo trạng thái + từ khóa đã debounce (hỗ trợ tiếng Việt không dấu)
+
   const filteredPatients = useMemo(() => {
     const term = normalizeText(debouncedSearch);
     return patients.filter((p) => {
@@ -215,7 +215,7 @@ const DoctorWorkspacePage = () => {
     });
   }, [patients, debouncedSearch, statusFilter]);
 
-  // Chuyển trạng thái ca khám: waiting/confirmed -> in_progress (chỉ cập nhật UI khi API thành công)
+
   const handleStartExamination = async () => {
     if (!activePatient) return;
     const targetId = activePatient._id || activePatient.appointmentId;
@@ -249,7 +249,7 @@ const DoctorWorkspacePage = () => {
     }
   };
 
-  // Lưu mới (POST /api/records) hoặc Cập nhật bệnh án đã có (PUT /api/records/:id)
+
   const handleSaveRecord = async (e) => {
     e.preventDefault();
     const appointmentId = activePatient?._id || activePatient?.appointmentId;
@@ -330,7 +330,7 @@ const DoctorWorkspacePage = () => {
     }
   };
 
-  // Xóa hồ sơ bệnh án (DELETE /api/records/:id) và đưa ca khám về trạng thái Đang khám
+
   const handleConfirmDeleteRecord = async () => {
     if (!editingRecordId) return;
     setIsDeleting(true);
@@ -379,7 +379,7 @@ const DoctorWorkspacePage = () => {
     }
   };
 
-  // Xem lịch sử các lần khám trước của bệnh nhân
+
   const handleViewPatientHistory = async () => {
     const pId = activePatient?.patientId?._id || activePatient?.patientId;
     if (!pId) return;
@@ -398,7 +398,7 @@ const DoctorWorkspacePage = () => {
     }
   };
 
-  // Chọn file ảnh kết quả xét nghiệm từ máy tính và xem trước
+
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -436,7 +436,7 @@ const DoctorWorkspacePage = () => {
     setAttachedImages((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // Chuyển nhanh từ bàn khám sang tab Kê đơn thuốc (TV 4) kèm sẵn patientId và recordId
+
   const handleForwardToPharmacy = () => {
     const patientId = activePatient?.patientId?._id || activePatient?.patientId;
     const recordId = editingRecordId || activePatient?.medicalRecordId || '';
@@ -462,7 +462,7 @@ const DoctorWorkspacePage = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header & Thống kê ca trực */}
+      
       <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
@@ -492,7 +492,7 @@ const DoctorWorkspacePage = () => {
           </Button>
         </div>
 
-        {/* Thống kê ca khám trong ngày */}
+        
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
           <div className="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
             <span className="text-xs text-slate-500">Tổng ca khám</span>
@@ -516,7 +516,7 @@ const DoctorWorkspacePage = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Cột trái: Component Hàng đợi bệnh nhân */}
+        
         <PatientQueuePanel
           patients={filteredPatients}
           totalCount={patients.length}
@@ -531,7 +531,7 @@ const DoctorWorkspacePage = () => {
           onSelectPatient={handleSelectPatient}
         />
 
-        {/* Cột phải: Form lập / cập nhật hồ sơ bệnh án điện tử */}
+        
         <div className="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm space-y-5">
           {loadingQueue ? (
             <div className="py-16">
@@ -707,7 +707,7 @@ const DoctorWorkspacePage = () => {
                     />
                   </div>
 
-                  {/* Upload và xem trước ảnh kết quả xét nghiệm / siêu âm */}
+                  
                   <div className="space-y-3 pt-2">
                     <div className="flex items-center justify-between">
                       <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300">
@@ -833,7 +833,7 @@ const DoctorWorkspacePage = () => {
         </div>
       </div>
 
-      {/* Modal Lịch sử khám bệnh */}
+      
       <PatientHistoryModal
         isOpen={isHistoryOpen}
         onClose={() => setIsHistoryOpen(false)}
@@ -843,7 +843,7 @@ const DoctorWorkspacePage = () => {
         history={patientHistory}
       />
 
-      {/* Modal xem phóng to ảnh xét nghiệm */}
+      
       <Modal
         isOpen={!!previewImage}
         onClose={() => setPreviewImage(null)}
@@ -859,7 +859,7 @@ const DoctorWorkspacePage = () => {
         )}
       </Modal>
 
-      {/* Modal xác nhận xóa bệnh án */}
+      
       <Modal
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}

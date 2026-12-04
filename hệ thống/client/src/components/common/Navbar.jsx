@@ -64,7 +64,7 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full print:hidden">
-      {/* Top Clinical Contact Strip */}
+      
       <div className="hidden lg:block bg-primary-900 dark:bg-[#051a17] text-primary-100/90 border-b border-primary-800/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[11px] tracking-wide">
           <div className="flex items-center space-x-5">
@@ -95,11 +95,11 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
+      
       <div className="border-b border-stone-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#111918]/95 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-3">
-            {/* Brand Identity */}
+            
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
@@ -116,7 +116,7 @@ const Navbar = () => {
               </div>
             </Link>
 
-            {/* Desktop Role-Based Nav Links */}
+            
             <nav className="hidden md:flex items-center space-x-1 overflow-x-auto no-scrollbar" aria-label="Điều hướng chính">
               {navItems.map(({ to, label, icon: Icon, end }) => (
                 <NavLink key={to} to={to} end={end} className={navLinkClass}>
@@ -126,7 +126,7 @@ const Navbar = () => {
               ))}
             </nav>
 
-            {/* Right Controls */}
+            
             <div className="flex items-center space-x-2 sm:space-x-2.5 shrink-0">
               <button
                 type="button"
@@ -177,7 +177,7 @@ const Navbar = () => {
                 </div>
               )}
 
-              {/* Mobile Hamburger */}
+              
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -192,7 +192,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      
       {mobileMenuOpen && (
         <div className="md:hidden border-b border-stone-200 dark:border-slate-800 bg-white dark:bg-[#111918] px-4 py-4 space-y-3 shadow-lg">
           {isAuthenticated && (

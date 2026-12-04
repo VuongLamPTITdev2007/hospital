@@ -264,7 +264,7 @@ exports.getPatients = async (req, res, next) => {
 
 exports.dispensePrescription = async (req, res, next) => {
   try {
-    // Dùng Transaction để bảo đảm trừ kho nguyên tử: nếu 1 thuốc thiếu tồn kho thì rollback toàn bộ
+
     const session = await mongoose.startSession();
     try {
       await session.withTransaction(async () => {

@@ -248,7 +248,7 @@ const StaffPortalHome = ({ user }) => {
 
   return (
     <div className="space-y-8">
-      {/* Staff Welcome Header */}
+      
       <section className="rounded-2xl bg-white dark:bg-[#131C1B] border border-stone-200 dark:border-slate-800 p-6 sm:p-8 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
@@ -284,7 +284,7 @@ const StaffPortalHome = ({ user }) => {
         </div>
       </section>
 
-      {/* Role-Permitted Workspace Grid */}
+      
       <section className="space-y-4">
         <div className="flex items-end justify-between border-b border-stone-200 dark:border-slate-800 pb-3">
           <div>
@@ -328,7 +328,7 @@ const StaffPortalHome = ({ user }) => {
         </div>
       </section>
 
-      {/* Internal Clinic Support Strip */}
+      
       <section className="rounded-2xl bg-[#EFECE4]/80 dark:bg-[#141E1D] border border-stone-200/90 dark:border-slate-800 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-600 dark:text-slate-300">
         <div className="flex items-center space-x-2">
           <Clock className="w-4 h-4 text-primary-700 dark:text-primary-400 shrink-0" />
@@ -366,7 +366,7 @@ const HomePage = () => {
           setFeaturedDoctors(res.data.slice(0, 3));
         }
       } catch (err) {
-        // Giữ dữ liệu bác sĩ tiêu biểu mặc định khi kết nối chậm
+
       }
     };
 
@@ -397,7 +397,7 @@ const HomePage = () => {
 
   return (
     <div className="space-y-16">
-      {/* Patient Quick Bar (visible only when logged in as patient) */}
+      
       {isAuthenticated && user?.role === 'patient' && (
         <section className="rounded-2xl bg-white dark:bg-[#131C1B] border border-primary-200/80 dark:border-primary-900/70 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
           <div className="flex items-center space-x-3">
@@ -426,7 +426,7 @@ const HomePage = () => {
         </section>
       )}
 
-      {/* Editorial Asymmetric Hero */}
+      
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-2">
         <div className="lg:col-span-7 space-y-6">
           <div className="inline-flex items-center space-x-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-800 dark:text-primary-300">
@@ -442,7 +442,7 @@ const HomePage = () => {
             Chủ động đặt lịch khám trực tiếp với Giáo sư, Phó Giáo sư và Bác sĩ đầu ngành từ Bệnh viện Bạch Mai, Đại học Y Hà Nội, Việt Đức và Nhi Trung ương — không xếp hàng chờ đợi, minh bạch chi phí ngay từ bước đầu.
           </p>
 
-          {/* Integrated Search Form */}
+          
           <form
             onSubmit={handleHeroSearch}
             className="flex flex-col sm:flex-row gap-2.5 p-2 rounded-2xl bg-white dark:bg-[#131C1B] border border-stone-200/90 dark:border-slate-700 shadow-[0_6px_24px_rgba(15,23,42,0.06)]"
@@ -463,7 +463,7 @@ const HomePage = () => {
             </Button>
           </form>
 
-          {/* Subtle Quick Search Links */}
+          
           <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-slate-400">
             <span>Tìm kiếm phổ biến:</span>
             {['Tim mạch', 'Tiêu hóa - Gan mật', 'Nhi khoa', 'Da liễu'].map((spec) => (
@@ -477,7 +477,7 @@ const HomePage = () => {
             ))}
           </div>
 
-          {/* Clinical Credentials Metrics */}
+          
           <div className="grid grid-cols-3 gap-4 pt-4 border-t border-stone-200 dark:border-slate-800 max-w-xl">
             <div>
               <p className="font-serif text-2xl sm:text-3xl font-bold text-primary-800 dark:text-primary-300">
@@ -506,7 +506,7 @@ const HomePage = () => {
           </div>
         </div>
 
-        {/* Right Editorial Visual Column */}
+        
         <div className="lg:col-span-5">
           <div className="relative">
             <div className="overflow-hidden rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-200 dark:bg-slate-800 aspect-[4/4.6] shadow-[0_18px_40px_rgba(6,46,41,0.10)]">
@@ -517,7 +517,7 @@ const HomePage = () => {
               />
             </div>
 
-            {/* Grounded Clinical Appointment Card */}
+            
             <div className="sm:absolute sm:-bottom-5 sm:-left-6 sm:right-6 mt-4 sm:mt-0 rounded-xl bg-white/95 dark:bg-[#131C1B]/95 backdrop-blur-md border border-stone-200 dark:border-slate-700 p-4 shadow-lg">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
@@ -543,7 +543,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Featured Specialists Section */}
+      
       <section className="space-y-6 pt-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-4">
           <div>
@@ -631,7 +631,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Specialty Directory */}
+      
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-4">
           <div>
@@ -673,7 +673,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Editorial 4-Step Patient Journey */}
+      
       <section className="rounded-2xl bg-[#EFECE4]/80 dark:bg-[#131C1B] border border-stone-200/90 dark:border-slate-800 p-7 sm:p-10 space-y-8">
         <div className="max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-800 dark:text-primary-300">
@@ -701,7 +701,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Clinical Commitment & Direct CTA */}
+      
       <section className="rounded-2xl bg-primary-900 dark:bg-[#082420] text-white p-7 sm:p-10 border border-primary-800">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl">

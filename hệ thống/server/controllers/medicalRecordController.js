@@ -2,13 +2,13 @@ const mongoose = require('mongoose');
 const MedicalRecord = require('../models/MedicalRecord');
 const Appointment = require('../models/Appointment');
 
-// Kiểm tra quyền đọc hồ sơ bệnh án (tránh truy cập chéo dữ liệu bệnh nhân khác)
+
 const canReadRecord = (user, record) =>
   user.role === 'admin' ||
   (user.role === 'patient' && String(record.patientId?._id || record.patientId) === user.id) ||
   (user.role === 'doctor' && String(record.doctorId?._id || record.doctorId) === user.id);
 
-// Tạo mới hồ sơ bệnh án điện tử (POST /api/records)
+
 exports.createMedicalRecord = async (req, res, next) => {
   try {
     const {
@@ -32,7 +32,7 @@ exports.createMedicalRecord = async (req, res, next) => {
       });
     }
 
-    // Kiểm tra lịch hẹn tồn tại, khớp bệnh nhân và thuộc quyền phụ trách của bác sĩ
+
     const appointment = await Appointment.findById(appointmentId);
     if (!appointment) {
       return res.status(404).json({
@@ -60,7 +60,7 @@ exports.createMedicalRecord = async (req, res, next) => {
     }
     doctorId = appointment.doctorId;
 
-    // Chặn tạo trùng bệnh án cho cùng 1 lịch hẹn
+
     const existingRecord = await MedicalRecord.findOne({ appointmentId });
     if (existingRecord) {
       return res.status(409).json({
@@ -70,7 +70,7 @@ exports.createMedicalRecord = async (req, res, next) => {
       });
     }
 
-    // Dùng Transaction để bảo đảm tạo bệnh án và chuyển trạng thái hoàn tất xảy ra đồng bộ
+
     const session = await mongoose.startSession();
     let newRecord;
     try {
@@ -121,7 +121,7 @@ exports.createMedicalRecord = async (req, res, next) => {
   }
 };
 
-// Lấy danh sách hàng đợi khám bệnh của bác sĩ (GET /api/records/doctor-queue)
+
 exports.getDoctorQueue = async (req, res, next) => {
   try {
     const doctorId = req.user?.id;
@@ -143,7 +143,7 @@ exports.getDoctorQueue = async (req, res, next) => {
       .populate('doctorId', 'fullName email')
       .sort({ date: 1, timeSlot: 1 });
 
-    // Kiểm tra lịch hẹn nào đã có bệnh án và gắn kèm medicalRecordId
+
     const appointmentIds = appointments.map((app) => app._id);
     const existingRecords = await MedicalRecord.find({
       appointmentId: { $in: appointmentIds }
@@ -172,8 +172,7 @@ exports.getDoctorQueue = async (req, res, next) => {
   }
 };
 
-// Chuyển trạng thái ca khám: waiting -> in_progress -> completed
-// PATCH /api/records/appointments/:appointmentId/status
+
 exports.updateAppointmentStatus = async (req, res, next) => {
   try {
     const { appointmentId } = req.params;
@@ -195,7 +194,7 @@ exports.updateAppointmentStatus = async (req, res, next) => {
       });
     }
 
-    // Chỉ bác sĩ phụ trách ca khám hoặc admin mới được chuyển trạng thái
+
     if (
       req.user?.role === 'doctor' &&
       appointment.doctorId.toString() !== req.user.id
@@ -219,7 +218,7 @@ exports.updateAppointmentStatus = async (req, res, next) => {
   }
 };
 
-// Tra cứu bệnh án theo mã lịch hẹn (GET /api/records/appointment/:appointmentId)
+
 exports.getRecordByAppointment = async (req, res, next) => {
   try {
     const { appointmentId } = req.params;
@@ -253,7 +252,7 @@ exports.getRecordByAppointment = async (req, res, next) => {
   }
 };
 
-// Lấy lịch sử khám bệnh của bệnh nhân (GET /api/records/patient/:patientId)
+
 exports.getPatientHistory = async (req, res, next) => {
   try {
     const { patientId } = req.params;
@@ -290,7 +289,7 @@ exports.getPatientHistory = async (req, res, next) => {
   }
 };
 
-// Xem chi tiết bệnh án theo ID (GET /api/records/:id)
+
 exports.getRecordById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -324,7 +323,7 @@ exports.getRecordById = async (req, res, next) => {
   }
 };
 
-// Cập nhật hồ sơ bệnh án - Chỉ bác sĩ phụ trách ca hoặc admin được sửa (PUT /api/records/:id)
+
 exports.updateMedicalRecord = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -338,7 +337,7 @@ exports.updateMedicalRecord = async (req, res, next) => {
       });
     }
 
-    // Kiểm tra quyền sở hữu: chỉ bác sĩ phụ trách ca khám hoặc admin mới được sửa
+
     if (
       req.user?.role !== 'admin' &&
       record.doctorId.toString() !== req.user?.id
@@ -367,7 +366,7 @@ exports.updateMedicalRecord = async (req, res, next) => {
   }
 };
 
-// Xóa hồ sơ bệnh án - Chỉ bác sĩ phụ trách hoặc admin (DELETE /api/records/:id)
+
 exports.deleteMedicalRecord = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -393,7 +392,7 @@ exports.deleteMedicalRecord = async (req, res, next) => {
     const linkedAppointmentId = record.appointmentId;
     await record.deleteOne();
 
-    // Đưa trạng thái lịch hẹn quay lại in_progress để bác sĩ có thể lập lại bệnh án nếu cần
+
     if (linkedAppointmentId) {
       await Appointment.findByIdAndUpdate(linkedAppointmentId, { status: 'in_progress' });
     }

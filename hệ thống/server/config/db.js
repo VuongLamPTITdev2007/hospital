@@ -31,7 +31,7 @@ const connectDB = async () => {
 
     console.warn(`[MongoDB] Cảnh báo: Chưa kết nối được MongoDB (${error.message}).`);
     console.warn('[MongoDB] Máy chủ Express vẫn tiếp tục chạy ổn định với dữ liệu Bác sĩ Hà Nội.');
-    // Tuyệt đối không gọi process.exit(1) để giữ server luôn hoạt động
+
   }
 };
 

@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-// Middleware xác thực token JWT và đối chiếu trạng thái user mới nhất trong CSDL
+
 const verifyToken = async (req, res, next) => {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -83,7 +83,7 @@ const optionalVerifyToken = async (req, res, next) => {
   next();
 };
 
-// Middleware kiểm tra phân quyền người dùng (RBAC)
+
 const authorizeRoles = (...allowedRoles) => {
   return (req, res, next) => {
     if (!req.user || !allowedRoles.includes(req.user.role)) {

@@ -64,7 +64,7 @@ const seed = async () => {
     )
   ]);
 
-  // Ưu tiên dùng lại bác sĩ đầu ngành Hà Nội đã seed để không sinh thêm bản ghi thiếu degree/hospital trên trang Bác sĩ
+
   let [doctorCardiology, doctorPediatrics] = await Promise.all([
     User.findOne({ email: 'lanhieu.nguyen@medcare.vn' }),
     User.findOne({ email: 'tiendung.nguyen@medcare.vn' })

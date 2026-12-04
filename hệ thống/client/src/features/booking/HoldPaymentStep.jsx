@@ -34,7 +34,7 @@ const HoldPaymentStep = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [isExpired, setIsExpired] = useState(false);
 
-  // Tính số giây còn lại thực tế từ holdingExpiresAt (chống reset khi F5)
+
   const calculateInitialSeconds = () => {
     if (holdingInfo?.holdingExpiresAt) {
       const diffMs = new Date(holdingInfo.holdingExpiresAt).getTime() - Date.now();
@@ -46,12 +46,12 @@ const HoldPaymentStep = () => {
 
   const initialSecs = calculateInitialSeconds();
 
-  // Custom Hook useCountdown với callback khi hết 5 phút
+
   const { secondsLeft, formatTime, start } = useCountdown(initialSecs, () => {
     setIsExpired(true);
   });
 
-  // Bắt đầu đếm ngược ngay khi mount
+
   useEffect(() => {
     start();
   }, []);
@@ -67,7 +67,7 @@ const HoldPaymentStep = () => {
     setTimeout(() => setCopiedText(false), 2000);
   };
 
-  // Xác nhận đã chuyển khoản cọc
+
   const handleConfirmPayment = async () => {
     if (isExpired) return;
     try {
@@ -90,7 +90,7 @@ const HoldPaymentStep = () => {
     }
   };
 
-  // Chủ động hủy giữ chỗ để giải phóng slot
+
   const handleCancelHold = async () => {
     try {
       setCancelling(true);
@@ -106,7 +106,7 @@ const HoldPaymentStep = () => {
     }
   };
 
-  // Nếu đã hết hạn 5 phút
+
   if (isExpired || secondsLeft <= 0) {
     return (
       <div className="max-w-2xl mx-auto bg-white dark:bg-slate-800 rounded-2xl border border-red-200 dark:border-red-900/60 p-8 shadow-sm text-center space-y-5 animate-fade-in">
@@ -135,7 +135,7 @@ const HoldPaymentStep = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
-      {/* Đồng hồ đếm ngược giữ chỗ */}
+      
       <div
         className={`p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm ${
           isWarning
@@ -182,7 +182,7 @@ const HoldPaymentStep = () => {
         </div>
       )}
 
-      {/* Chi tiết thanh toán & Mã VietQR */}
+      
       <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700">
           <div className="flex items-center space-x-2">
@@ -205,7 +205,7 @@ const HoldPaymentStep = () => {
             <p>Phí giữ chỗ <strong>{Number(holdingInfo.depositAmount ?? depositAmount).toLocaleString('vi-VN')} VNĐ</strong></p>
           </div>
         ) : <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          {/* Ảnh VietQR chuẩn */}
+          
           <div className="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700">
             <div className="relative p-2 bg-white rounded-xl shadow-md border border-slate-200">
               <img
@@ -219,7 +219,7 @@ const HoldPaymentStep = () => {
             </p>
           </div>
 
-          {/* Chi tiết thông tin chuyển khoản */}
+          
           <div className="space-y-3.5 text-sm">
             <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl space-y-2 border border-slate-100 dark:border-slate-800">
               <div className="flex justify-between items-center text-xs">
@@ -272,7 +272,7 @@ const HoldPaymentStep = () => {
               </p>
             )}
 
-            {/* Tóm tắt ca hẹn */}
+            
             <div className="text-xs text-slate-500 dark:text-slate-400 space-y-1 pt-1">
               <p>• Bác sĩ: <strong>{selectedDoctor?.name}</strong></p>
               <p>• Thời gian: <strong>{selectedSlot}</strong> ngày <strong>{selectedDate}</strong></p>
@@ -281,7 +281,7 @@ const HoldPaymentStep = () => {
           </div>
         </div>}
 
-        {/* Action Buttons */}
+        
         <div className="mt-8 pt-5 border-t border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
           <Button
             type="button"
