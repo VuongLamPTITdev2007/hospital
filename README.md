@@ -12,16 +12,11 @@
 
 ---
 
-## Truy cập nhanh (Không cần chạy Localhost)
+## Đường dẫn Chạy Dự án Trực tuyến
 
-Dự án đã được cấu hình chạy **Full-Stack trên 1 đường dẫn HTTPS duy nhất** (Express phục vụ cả REST API `/api/*` lẫn giao diện React `client/dist`) kèm Blueprint [`render.yaml`](./render.yaml) triển khai miễn phí tại khu vực **Singapore**.
+* **Website MedCare:** [https://medcare-client.vercel.app](https://medcare-client.vercel.app) *(triển khai Frontend trên Vercel, Backend API trên Render và cơ sở dữ liệu trên MongoDB Atlas — truy cập trực tiếp trên máy tính & điện thoại mà không cần cài đặt).*
 
-| Truy cập | Đường dẫn | Ghi chú |
-| :--- | :--- | :--- |
-| **Link Web Online (Render)** | `https://medcare-clinic.onrender.com` *(cập nhật sau khi bấm Deploy)* | Truy cập trực tiếp trên điện thoại & máy tính, không cần cài Node.js hay chạy localhost |
-| **Triển khai 1-Click lên Render** | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/VuongLamPTITdev2007/hospital) | Đăng nhập Render bằng GitHub → điền `MONGO_URI` → bấm **Apply** (miễn phí, không cần thẻ) |
-
-> **Lưu ý khi dùng gói miễn phí Render:** Nếu quá 15 phút không có người truy cập, server sẽ tự ngủ và mất khoảng **30–50 giây** để khởi động lại ở lượt mở đầu tiên.
+> **Lưu ý:** Backend sử dụng gói miễn phí của Render nên nếu quá 15 phút không có lượt truy cập, lần gọi API đầu tiên có thể mất khoảng **30–50 giây** để khởi động lại server.
 
 ---
 
@@ -32,9 +27,9 @@ Hệ thống tự động điều hướng và thay đổi giao diện hiển th
 | Vai trò | Email | Mật khẩu | Trang đích & Quyền giao diện |
 | :--- | :--- | :--- | :--- |
 | **Bệnh nhân** | `benhnhan@gmail.com` | `123456` | Trang chủ phòng khám (`/`), đặt lịch 4 bước, lịch hẹn của tôi, đánh giá bác sĩ, Trợ lý AI Chatbot |
-| **Bác sĩ** | `lanhieu.nguyen@medcare.vn` | `123456` | Bàn khám bệnh (`/examination`), kê đơn thuốc (`/pharmacy`), giải đáp y khoa (ẩn Đặt lịch & Chatbot) |
+| **Bác sĩ** | `lanhieu.nguyen@medcare.vn` | `123456` | Bàn khám bệnh (`/examination`), kê đơn thuốc (`/pharmacy`), giải đáp y khoa|
 | **Dược sĩ** | `duocsi.mai@medcare.vn` | `123456` | Kho dược & Duyệt xuất đơn (`/pharmacy`), cảnh báo tồn kho thấp, in đơn PDF |
-| **Quản trị viên** | `admin@medcare.vn` | `123456` | Cổng quản trị & Thống kê doanh thu theo chuyên khoa (`/admin`), quản lý nhân sự RBAC 4 vai trò |
+| **Quản trị viên** | `admin@medcare.vn` | `123456` | Cổng quản trị & Thống kê doanh thu theo chuyên khoa (`/admin`), quản lý nhân sự 4 vai trò |
 
 *(Có thể dùng thêm tài khoản bác sĩ `doctor.an@medcare.vn` / `123456` hoặc tự đăng ký tài khoản bệnh nhân mới tại `/register`.)*
 
@@ -44,12 +39,12 @@ Hệ thống tự động điều hướng và thay đổi giao diện hiển th
 
 | Thành viên | Phân hệ đảm nhiệm | Frontend (`hệ thống/client/src/`) | Backend (`hệ thống/server/`) |
 | :--- | :--- | :--- | :--- |
-| **Nguyễn Thọ Việt Dũng (Leader)** | Cổng Bác sĩ & Chuyên khoa, Kiến trúc nền tảng, Auth & Giao diện thương mại | `features/doctors/`, `features/common/`, `features/auth/`, `components/common/`, `utils/roleConfig.js` | `doctorController.js`, `specialtyController.js`, `authController.js`, `middlewares/auth.js` |
+| **Nguyễn Thọ Việt Dũng (Leader)** | Cổng Bác sĩ & Chuyên khoa, Kiến trúc nền tảng, Auth & Giao diện | `features/doctors/`, `features/common/`, `features/auth/`, `components/common/`, `utils/roleConfig.js` | `doctorController.js`, `specialtyController.js`, `authController.js`, `middlewares/auth.js` |
 | **Lưu Công Chung** | Đặt lịch 4 bước (Booking Engine), Giữ chỗ 5 phút & Chống Race Condition | `features/booking/`, `store/slices/bookingSlice.js`, `hooks/useCountdown.js` | `appointmentController.js`, `models/Appointment.js`, `test_tv2_booking.js` |
 | **Vương Gia Khánh** | Bàn làm việc Bác sĩ, Hàng đợi khám & Hồ sơ Bệnh án Điện tử (EHR) | `features/examination/` | `medicalRecordController.js`, `models/MedicalRecord.js` |
 | **Vũ Ngọc Mai** | Quản lý Kho Dược phẩm, Kê đơn thuốc động & Duyệt xuất kho | `features/pharmacy/` | `medicineController.js`, `prescriptionController.js`, `Medicine.js`, `Prescription.js` |
 | **Nguyễn Thùy Linh** | Diễn đàn Hỏi - Đáp Y tế Cộng đồng & Đánh giá Bác sĩ chống spam 3 lớp | `features/community/` | `communityController.js`, `models/Discussion.js`, `models/Review.js` |
-| **Nguyễn Bình Minh** | Quản trị Admin (Aggregation Pipeline, RBAC) & Trợ lý AI Chatbot Đặt lịch | `features/admin/`, `features/chatbot/`, `hooks/useFetch.js` | `adminController.js`, `chatController.js`, `services/*`, `scripts/testChatFlow.js` |
+| **Nguyễn Bình Minh** | Quản trị Admin & Trợ lý AI Chatbot Đặt lịch | `features/admin/`, `features/chatbot/`, `hooks/useFetch.js` | `adminController.js`, `chatController.js`, `services/*`, `scripts/testChatFlow.js` |
 
 ---
 
@@ -69,17 +64,11 @@ Hệ thống tự động điều hướng và thay đổi giao diện hiển th
 ```text
 .
 ├── README.md                  # Trang giới thiệu chính trên GitHub
-├── render.yaml                # Blueprint triển khai 1-Click Full-Stack lên Render
-├── hệ thống/                  # Mã nguồn ứng dụng Full-Stack (Monorepo)
-│   ├── package.json           # Script chạy dev, build production và kiểm thử
-│   ├── client/                # Frontend React 18 + Vite + Tailwind + Redux Toolkit
-│   └── server/                # Backend Node.js + Express + Mongoose (9 Collections)
-└── tài liệu/                  # Bộ tài liệu đồ án & ôn tập của Nhóm 6
-    ├── BaoCao_CuoiKy_MedCare_Nhom6.docx
-    ├── TaiLieu_OnTap_KienThuc_6ThanhVien_MedCare.docx
-    ├── TaiLieu_OnTap_KienThuc_6ThanhVien_MedCare.md
-    ├── DeXuat_DeTai_MedCare_Nhom6.docx
-    └── LoTrinh_Vibecoding_Nhom6_MedCare.docx
+├── render.yaml                # Cấu hình triển khai trên Render
+└── hệ thống/                  # Mã nguồn ứng dụng Full-Stack (Monorepo)
+    ├── package.json           # Script chạy dev, build production và kiểm thử
+    ├── client/                # Frontend React 18 + Vite + Tailwind + Redux Toolkit
+    └── server/                # Backend Node.js + Express + Mongoose (9 Collections)
 ```
 
 ---
@@ -96,8 +85,8 @@ npm run install:all
 ```env
 PORT=5000
 NODE_ENV=development
-MONGO_URI=<chuỗi_kết_nối_MongoDB_Atlas_của_nhóm>
-JWT_SECRET=medcare_super_secret_jwt_key_2026_vibecoding
+MONGO_URI=
+JWT_SECRET=medcare_super_secret_jwt_key_2026
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 OPENROUTER_API_KEY=
@@ -132,15 +121,3 @@ npm run build
 
 ---
 
-## Hướng dẫn Triển khai Online miễn phí lên Render (2 phút)
-
-1. Đảm bảo code mới nhất đã được gộp sang nhánh **`main`** trên GitHub.
-2. Nhấn vào nút **Deploy to Render** ở đầu trang README này (hoặc truy cập `https://dashboard.render.com` → **New +** → **Blueprint** → chọn repo `VuongLamPTITdev2007/hospital`).
-3. Render tự đọc file [`render.yaml`](./render.yaml), bạn chỉ cần dán giá trị:
-   - `MONGO_URI`: chuỗi kết nối MongoDB Atlas (nhớ bật IP `0.0.0.0/0` trong mục *Network Access* của MongoDB Atlas để Render truy cập được).
-   - `OPENROUTER_API_KEY` *(tùy chọn)*: khóa API nếu muốn bật Trợ lý AI Chatbot online.
-4. Nhấn **Apply** và chờ khoảng 2 phút → nhận ngay đường dẫn công khai dạng `https://medcare-clinic.onrender.com` để sử dụng mọi lúc mọi nơi mà không cần chạy localhost.
-
----
-
-*Dự án Học phần Lập trình Web — Nhóm 6 · MedCare Clinic Management System.*

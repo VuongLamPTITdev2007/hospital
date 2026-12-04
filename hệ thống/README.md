@@ -18,24 +18,10 @@
 
 ---
 
-## 2. Tích hợp Agent Skills & Vibecoding Rules (Vercel-labs/skills)
-Dự án đã tích hợp sẵn hệ thống quy chuẩn dành cho Trợ lý AI (Cursor, Windsurf, Claude Code, GitHub Copilot, Gemini CLI):
-* **`.skills/medcare-vibecoding/SKILL.md`:** Chuẩn kỹ năng của [vercel-labs/skills](https://skills.sh).
-* **`.cursorrules`:** Quy chuẩn tự động đọc bởi Cursor & Windsurf.
-* **`AGENTS.md`:** Tài liệu chỉ dẫn kiến trúc cho mọi AI Agent.
-
-### Lệnh hữu ích với `skills`:
-```bash
-# Xem danh sách các skill
-npx skills list
-
-# Thêm skill hỗ trợ từ cộng đồng Vercel Labs
-npx skills add vercel-labs/agent-skills
-```
 
 ---
 
-## 3. Hướng dẫn Cài đặt & Khởi chạy dự án
+## 2. Hướng dẫn Cài đặt & Khởi chạy dự án
 
 ### Bước 1: Cài đặt dependencies cho cả Client và Server
 ```bash
@@ -53,13 +39,13 @@ Tạo file `server/.env` dựa trên `server/.env.example`:
 PORT=5000
 NODE_ENV=development
 MONGO_URI=mongodb://127.0.0.1:27017/medcare_db
-JWT_SECRET=medcare_super_secret_jwt_key_2026_vibecoding
+JWT_SECRET=medcare_super_secret_jwt_key_2026
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 OPENROUTER_API_KEY=
 OPENROUTER_MODEL=openai/gpt-4o-mini
 ```
-*(Nếu dùng MongoDB Atlas chung của nhóm, thay `MONGO_URI` bằng connection string Atlas. Biến `OPENROUTER_API_KEY` dùng cho trợ lý Chatbot đặt lịch ở phân hệ TV 6).*
+
 
 ### Bước 3: Khởi chạy dự án & Kiểm thử
 Mở 2 cửa sổ terminal:
@@ -85,7 +71,7 @@ Truy cập giao diện tại: **`http://localhost:5173`**
 
 ---
 
-## 5. Danh mục 9 Tiêu chí Kỹ thuật (Đã tích hợp sẵn trong Codebase)
+## 5. Danh mục 9 Tiêu chí Kỹ thuật 
 1. **Giao diện HTML5 & Tailwind:** Responsive toàn diện (có menu mobile), hỗ trợ Dark/Light mode.
 2. **ES6 Chuẩn mực:** Không dùng `var`, áp dụng destructuring, arrow functions, async/await.
 3. **Component & State:** Hơn 50 component tái sử dụng, form controlled có bắt lỗi rõ ràng.
